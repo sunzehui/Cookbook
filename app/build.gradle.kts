@@ -164,6 +164,7 @@ dependencies {
     // UI & Layout Libraries
     implementation(libs.activity.ktx)
     implementation(libs.appcompat)
+    implementation(libs.fragment)
     implementation(libs.constraintlayout)
     implementation(libs.core.splashscreen)
 

@@ -60,6 +60,20 @@ public class LanguageHelperTest {
     }
 
     @Test
+    public void chineseSelectionPersistsAndLocalizesStrings() {
+        LanguageHelper.saveAndApplyLanguage(context, LanguageHelper.LANGUAGE_CHINESE);
+        assertEquals(LanguageHelper.LANGUAGE_CHINESE,
+                LanguageHelper.getSavedLanguage(context));
+        assertEquals("zh", LanguageHelper.effectiveLocale(context).getLanguage());
+        assertEquals("CN", LanguageHelper.effectiveLocale(context).getCountry());
+        assertTrue(LanguageHelper.isChineseSelected(context));
+        assertEquals("zh", LanguageHelper.effectiveAppLanguageCode(context));
+        Context chinese = LanguageHelper.localizedContext(context);
+        assertEquals("语言", chinese.getString(R.string.settings_language_header));
+        assertEquals("简体中文", chinese.getString(R.string.language_chinese));
+    }
+
+    @Test
     public void englishSelectionLocalizesStrings() {
         LanguageHelper.saveAndApplyLanguage(context, LanguageHelper.LANGUAGE_ENGLISH);
         Context english = LanguageHelper.localizedContext(context);

@@ -10,21 +10,28 @@ import android.text.TextWatcher;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.PopupMenu;
+import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
+import androidx.core.content.ContextCompat;
 import androidx.core.content.pm.ShortcutManagerCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.splashscreen.SplashScreen;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentTransaction;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -61,6 +68,15 @@ public class MainActivity extends BaseActivity {
     private static final String STATE_SELECTED_CATEGORY = "selected_category";
     private static final String STATE_SEARCH_QUERY = "search_query";
     private static final String STATE_SELECTED_RECIPE_ID = "selected_recipe_id";
+    private static final String STATE_ACTIVE_TAB = "active_tab";
+
+    public static final int TAB_RECIPES = 0;
+    public static final int TAB_PLANNER = 1;
+    public static final int TAB_GROCERY = 2;
+    public static final int TAB_SETTINGS = 3;
+    private static final String TAG_PLANNER = "tab_planner";
+    private static final String TAG_GROCERY = "tab_grocery";
+    private static final String TAG_SETTINGS = "tab_settings";
 
     private String selectedCategory = RecipeFilterHelper.CATEGORY_ALL;
     private int selectedLabelId = 0;
@@ -68,6 +84,8 @@ public class MainActivity extends BaseActivity {
     private List<RecipeLabelCrossRef> labelCrossRefs = new ArrayList<>();
     private int currentSortMode = SORT_NEWEST;
     private int selectedRecipeId = -1;
+    private int activeTab = TAB_RECIPES;
+    private OnBackPressedCallback backToRecipesCallback;
     private boolean twoPane;
     private boolean suppressCategoryAnnouncement;
 
@@ -89,7 +107,6 @@ public class MainActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        handleShortcutIntent(getIntent());
         if (savedInstanceState == null) {
             checkBackupReminderOnLaunch();
         }
@@ -209,16 +226,35 @@ public class MainActivity extends BaseActivity {
             ShortcutManagerCompat.reportShortcutUsed(this, SHORTCUT_ADD_RECIPE);
             startActivity(new Intent(MainActivity.this, AddRecipeActivity.class));
         });
-        binding.btnSettings
-                .setOnClickListener(v -> startActivity(new Intent(MainActivity.this, SettingsActivity.class)));
-        binding.navRecipes.setOnClickListener(v -> binding.rvRecipes.smoothScrollToPosition(0));
+        binding.navRecipes.setOnClickListener(v -> {
+            if (activeTab == TAB_RECIPES) {
+                binding.rvRecipes.smoothScrollToPosition(0);
+            } else {
+                selectTab(TAB_RECIPES);
+            }
+        });
+        binding.btnMealPlanner.setOnClickListener(v -> selectTab(TAB_PLANNER));
         binding.btnGrocery.setOnClickListener(v -> {
             ShortcutManagerCompat.reportShortcutUsed(this, SHORTCUT_GROCERY_LIST);
-            startActivity(new Intent(MainActivity.this, GroceryListActivity.class));
+            selectTab(TAB_GROCERY);
         });
-        binding.btnMealPlanner
-                .setOnClickListener(v -> startActivity(new Intent(MainActivity.this, MealPlannerActivity.class)));
+        binding.btnSettings.setOnClickListener(v -> selectTab(TAB_SETTINGS));
 
+        backToRecipesCallback = new OnBackPressedCallback(false) {
+            @Override
+            public void handleOnBackPressed() {
+                selectTab(TAB_RECIPES);
+            }
+        };
+        getOnBackPressedDispatcher().addCallback(this, backToRecipesCallback);
+        if (savedInstanceState != null) {
+            activeTab = savedInstanceState.getInt(STATE_ACTIVE_TAB, TAB_RECIPES);
+        }
+        selectTab(activeTab);
+        handleShortcutIntent(getIntent());
+
+        binding.btnAiRecipe.setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, AiRecipeActivity.class)));
         binding.btnThemeToggle.setOnClickListener(v -> {
             int currentMode = ThemeHelper.getSavedAppearance(this);
             int nextMode;
@@ -315,6 +351,87 @@ public class MainActivity extends BaseActivity {
         });
     }
 
+    /** Switches the bottom tab in place, keeping each tab's fragment state alive. */
+    public void selectTab(int tab) {
+        if (tab < TAB_RECIPES || tab > TAB_SETTINGS) return;
+        boolean changed = activeTab != tab;
+        activeTab = tab;
+        binding.tabContentContainer.setVisibility(tab == TAB_RECIPES ? View.GONE : View.VISIBLE);
+
+        FragmentTransaction tx = getSupportFragmentManager().beginTransaction();
+        if (tab != TAB_RECIPES) {
+            getOrCreateTabFragment(tx, tab);
+            for (int i = TAB_PLANNER; i <= TAB_SETTINGS; i++) {
+                Fragment f = getTabFragment(i);
+                if (f == null) continue;
+                if (i == tab) tx.show(f);
+                else tx.hide(f);
+            }
+        }
+        tx.commitNow();
+
+        updateBottomNavSelection();
+        if (backToRecipesCallback != null) {
+            backToRecipesCallback.setEnabled(tab != TAB_RECIPES);
+        }
+        if (changed) {
+            AccessibilityUtils.announce(binding.getRoot(), getString(tabLabelRes(tab)));
+        }
+    }
+
+    private String tabTag(int tab) {
+        if (tab == TAB_PLANNER) return TAG_PLANNER;
+        if (tab == TAB_GROCERY) return TAG_GROCERY;
+        return TAG_SETTINGS;
+    }
+
+    private Fragment getTabFragment(int tab) {
+        return getSupportFragmentManager().findFragmentByTag(tabTag(tab));
+    }
+
+    private void getOrCreateTabFragment(FragmentTransaction tx, int tab) {
+        if (getTabFragment(tab) != null) return;
+        Fragment fragment;
+        if (tab == TAB_PLANNER) fragment = MealPlannerFragment.newInstance(true);
+        else if (tab == TAB_GROCERY) fragment = GroceryListFragment.newInstance(true);
+        else fragment = SettingsFragment.newInstance(true);
+        tx.add(R.id.tabContentContainer, fragment, tabTag(tab));
+    }
+
+    private int tabLabelRes(int tab) {
+        if (tab == TAB_PLANNER) return R.string.nav_planner;
+        if (tab == TAB_GROCERY) return R.string.action_grocery;
+        if (tab == TAB_SETTINGS) return R.string.title_settings;
+        return R.string.nav_recipes;
+    }
+
+    private void updateBottomNavSelection() {
+        int activeColor = ThemeHelper.resolveColorAttr(this, R.attr.kitchenOnPrimaryContainer);
+        int activePill = ThemeHelper.resolveColorAttr(this, R.attr.kitchenPrimaryContainer);
+        int inactiveColor = ThemeHelper.resolveColorAttr(this, R.attr.kitchenTextSecondary);
+        int[][] tabs = {
+                {R.id.navRecipes, R.id.navIconRecipes, R.id.navLabelRecipes},
+                {R.id.btnMealPlanner, R.id.navIconPlanner, R.id.navLabelPlanner},
+                {R.id.btnGrocery, R.id.navIconGrocery, R.id.navLabelGrocery},
+                {R.id.btnSettings, R.id.navIconSettings, R.id.navLabelSettings}
+        };
+        for (int i = 0; i < tabs.length; i++) {
+            boolean selected = i == activeTab;
+            View root = binding.getRoot().findViewById(tabs[i][0]);
+            View iconPill = binding.getRoot().findViewById(tabs[i][1]);
+            TextView label = binding.getRoot().findViewById(tabs[i][2]);
+            ImageView icon = (ImageView) ((ViewGroup) iconPill).getChildAt(0);
+            root.setSelected(selected);
+            iconPill.setBackground(selected ? ContextCompat.getDrawable(this, R.drawable.bg_pill) : null);
+            if (selected) {
+                iconPill.setBackgroundTintList(android.content.res.ColorStateList.valueOf(activePill));
+            }
+            icon.setColorFilter(selected ? activeColor : inactiveColor);
+            label.setTextColor(selected ? activeColor : inactiveColor);
+            label.setTypeface(null, selected ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
+        }
+    }
+
     private void handleRecipeDeletedWithUndo(int deletedId) {
         if (deletedId <= 0 || recipeViewModel == null)
             return;
@@ -352,6 +469,7 @@ public class MainActivity extends BaseActivity {
         outState.putInt(STATE_SELECTED_RECIPE_ID, selectedRecipeId);
         outState.putString(STATE_SEARCH_QUERY,
                 binding.etSearch.getText() != null ? binding.etSearch.getText().toString() : "");
+        outState.putInt(STATE_ACTIVE_TAB, activeTab);
     }
 
     private void selectCategoryChip(String category) {
@@ -725,7 +843,7 @@ public class MainActivity extends BaseActivity {
                     .setTitle(R.string.dialog_backup_reminder_title)
                     .setMessage(R.string.dialog_backup_reminder_message)
                     .setPositiveButton(R.string.action_backup_now, (dialog, which) ->
-                            startActivity(new Intent(MainActivity.this, SettingsActivity.class)))
+                            selectTab(TAB_SETTINGS))
                     .setNegativeButton(R.string.action_backup_reminder_later, null)
                     .show();
         } else {
@@ -744,7 +862,7 @@ public class MainActivity extends BaseActivity {
         } else if (AnnapurnaApp.ACTION_SHORTCUT_GROCERY.equals(action)) {
             intent.setAction(null);
             ShortcutManagerCompat.reportShortcutUsed(this, SHORTCUT_GROCERY_LIST);
-            startActivity(new Intent(MainActivity.this, GroceryListActivity.class));
+            selectTab(TAB_GROCERY);
         }
     }
 

@@ -575,6 +575,7 @@
     <string name="language_marathi">मराठी</string>
     <string name="language_gujarati">ગુજરાતી (Gujarati)</string>
     <string name="language_tamil">தமிழ் (Tamil)</string>
+    <string name="language_chinese">简体中文 (Chinese)</string>
     <string name="toast_tts_hindi_voice_missing">इस डिवाइस पर हिंदी आवाज़ उपलब्ध नहीं है। कृपया डिवाइस सेटिंग में हिंदी टेक्स्ट टू स्पीच डेटा इंस्टॉल करें।</string>
     <string name="toast_tts_marathi_voice_missing">इस डिवाइस पर मराठी आवाज़ उपलब्ध नहीं है। कृपया डिवाइस सेटिंग में मराठी टेक्स्ट टू स्पीच डेटा इंस्टॉल करें।</string>
 
@@ -612,4 +613,22 @@
     <string name="settings_theme_preview">सक्रिय पैलेट पूर्वावलोकन</string>
 
     <string name="desc_recipe_thumbnail">रेसिपी पूर्वावलोकन छवि</string>
+    <string name="title_ai_recipe">AI Recipe Assistant</string>
+    <string name="ai_config_header">AI Service (OpenAI-compatible)</string>
+    <string name="ai_hint_base_url">Base URL (e.g. https://api.openai.com/v1)</string>
+    <string name="ai_hint_api_key">API Key</string>
+    <string name="ai_hint_model">Model (e.g. gpt-4o-mini)</string>
+    <string name="ai_hint_description">Describe the recipe you want (ingredients, style, servings...)</string>
+    <string name="ai_action_generate">Generate &amp; Import</string>
+    <string name="ai_status_working">Generating recipe...</string>
+    <string name="ai_result_imported">Imported %1$d recipe(s)</string>
+    <string name="ai_result_summary">Imported %1$d recipe(s): %2$s</string>
+    <string name="ai_error_not_configured">Enter a valid Base URL, API Key and Model first</string>
+    <string name="ai_error_empty_description">Describe the recipe first</string>
+    <string name="ai_error_description_too_long">Description is too long</string>
+    <string name="ai_default_chef">AI Assistant</string>
+    <string name="desc_ai_recipe">AI recipe assistant</string>
+    <string name="settings_ai_recipe_open">AI Recipe Assistant</string>
+    <string name="settings_ai_recipe_summary">Generate a recipe from a description and import it in app format</string>
+    <string name="ai_privacy_note">The description is sent to your configured AI service; the API key stays on this device.</string>
 </resources>

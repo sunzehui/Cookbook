@@ -118,7 +118,7 @@ graph TD
 ### 2. Local Recipe Photos, Social Media & Web Recipe Import
 * **Local Recipe Photo Picker:** Attach custom gallery photos (`Attach Recipe Photo`) copied safely into app vault storage alongside or without a video link.
 * **Automatic Video & Web Recipe Importer:** Pasting or sharing links from **YouTube, Instagram, TikTok, Facebook, X, Pinterest**, or recipe web pages automatically extracts the recipe title, creator/channel author name, cover thumbnail, prep/cook times, servings, structured ingredients, steps, and notes using linear-time parsing (`WebRecipeParserUtil` & `LinkParserUtil`).
-* **Optional On-Device Recipe Translation:** Automatically translates imported titles, ingredients, and steps into your selected app language (English, Hindi, or Marathi) using on-device ML Kit (`ImportTranslationUtil` & `MlKitMetadataTranslator`), while preserving the original text in recipe notes.
+* **Optional On-Device Recipe Translation:** Automatically translates imported titles, ingredients, and steps into your selected app language (English, Hindi, Marathi, Gujarati, Tamil, or Simplified Chinese) using on-device ML Kit (`ImportTranslationUtil` & `MlKitMetadataTranslator`), while preserving the original text in recipe notes.
 * **Interactive Video Player & Vault Video Storage:** Uploaded gallery videos are copied safely into app storage so permissions never expire, display a cover thumbnail and tap-to-play overlay in Recipe Detail, and offer inline Media3 ExoPlayer (`Play Here`) with timestamp resume alongside `Open Player` and recipe card play indicators. YouTube and Instagram Reels feature inline `WebView` playback plus one-tap external app launch for all supported platforms.
 
 ### 3. Hands-Free Cooking Assistant
@@ -142,7 +142,7 @@ graph TD
 ### 6. Themes, Portable ZIP Backup, Starter Vault & Localization
 * **5 Spice Themes + Appearance Modes:** Choose between Kesar (Saffron Orange), Tulsi (Botanical Green), Mitti (Terracotta Brown), Masala (Spiced Crimson), and Haldi (Turmeric Yellow), paired with Light, Dark, or System Default modes in Settings.
 * **Portable ZIP & JSON Backup with Reminders:** Export and import full backups as portable `.zip` archives (bundling `backup.json` + local `recipe_photos/` and optional `recipe_videos/` with Zip-Slip path validation) or lightweight `.json` files covering recipes, labels, meal plans, grocery items, and pantry staples with recipe ID remapping, plus configurable periodic backup reminders (`BackupReminderHelper`).
-* **Localized Starter Recipes & Multilingual Support:** Load 4 curated family starter recipes with duplicate protection directly from Settings in your active app language, with full **English**, **Hindi** (`values-hi`), and **Marathi** (`values-mr`) UI & TTS support (`LanguageHelper`, `TtsLanguageHelper`, string parity enforced), Android 12+ SplashScreen API, Edge-to-Edge insets, dynamic launcher shortcuts, monochrome themed app icon, accessibility helpers (`AccessibilityUtils`), and 24dp Material vector icons throughout.
+* **Localized Starter Recipes & Multilingual Support:** Load 4 curated family starter recipes with duplicate protection directly from Settings in your active app language, with full **English**, **Hindi** (`values-hi`), **Marathi** (`values-mr`), **Gujarati** (`values-gu`), **Tamil** (`values-ta`), and **Simplified Chinese** (`values-zh-rCN`) UI support plus an in-app language picker (`LanguageHelper`, string parity enforced), Android 12+ SplashScreen API, Edge-to-Edge insets, dynamic launcher shortcuts, monochrome themed app icon, accessibility helpers (`AccessibilityUtils`), and 24dp Material vector icons throughout.
 
 ---
 
@@ -172,7 +172,7 @@ Annapurna/
 │       │   │   ├── GroceryListActivity.java        # Shopping list, swipe undo, pantry & expiry UI
 │       │   │   ├── ImportHistoryStore.java / ImportQueueStore.java
 │       │   │   ├── ImportTranslationUtil.java / MlKitMetadataTranslator.java
-│       │   │   ├── LanguageHelper.java / TtsLanguageHelper.java  # EN/HI/MR locale & TTS routing
+│       │   │   ├── LanguageHelper.java / TtsLanguageHelper.java  # Multi-locale & TTS routing
 │       │   │   ├── LinkParserUtil.java             # YouTube, Instagram, TikTok, Facebook, X & Pinterest URL parser
 │       │   │   ├── LocalMediaStorageHelper.java    # Safe size-bounded private photo/video copier
 │       │   │   ├── MainActivity.java               # Recipe vault, filters, search, sort & surprise
@@ -201,7 +201,10 @@ Annapurna/
 │       │       ├── layout/                         # Screen, two-pane & widget XML layouts
 │       │       ├── values/                         # English strings, plurals, colors & themes
 │       │       ├── values-hi/                      # Hindi translations & plurals
-│       │       └── values-mr/                      # Marathi translations & plurals
+│       │       ├── values-mr/                      # Marathi translations & plurals
+│       │       ├── values-gu/                      # Gujarati translations & plurals
+│       │       ├── values-ta/                      # Tamil translations & plurals
+│       │       └── values-zh-rCN/                  # Simplified Chinese translations & plurals
 │       ├── test/                                   # Local JVM & Robolectric unit tests
 │       └── androidTest/                            # Instrumented Room, Backup, WebParser & Espresso UI tests
 ├── docs/                                           # Demo media, banners, theme palette & technical notes

@@ -129,6 +129,16 @@
                     android:textColor="?attr/kitchenTextMain"
                     android:textSize="15sp" />
 
+                <RadioButton
+                    android:id="@+id/rbLanguageChinese"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:paddingVertical="6dp"
+                    android:text="@string/language_chinese"
+                    android:textColor="?attr/kitchenTextMain"
+                    android:textSize="15sp" />
+
             </RadioGroup>
         </com.google.android.material.card.MaterialCardView>
 
@@ -636,6 +646,24 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/settings_ai_recipe_summary"
+                    android:textColor="?attr/kitchenTextSecondary"
+                    android:textSize="13sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnOpenAiRecipe"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/settings_ai_recipe_open"
+                    android:textColor="?attr/kitchenOnPrimaryContainer"
+                    app:backgroundTint="?attr/kitchenPrimaryContainer"
+                    app:cornerRadius="12dp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnAboutUs"

@@ -15,7 +15,7 @@ Closes #(issue number)
 - [ ] New feature
 - [ ] UI / UX improvement
 - [ ] Documentation update
-- [ ] Translation update (English / Hindi / Marathi)
+- [ ] Translation update (English / Hindi / Marathi / Gujarati / Tamil / Chinese)
 - [ ] Tests / Refactoring
 
 ## Changes Made
@@ -27,12 +27,12 @@ Closes #(issue number)
 
 Tick the items that apply, or mark this section "Not applicable" if the change adds or alters no user-visible text.
 
-- [ ] Every new or changed string or plural is present in English (`values/strings.xml`), Hindi (`values-hi/strings.xml`), and Marathi (`values-mr/strings.xml`).
+- [ ] Every new or changed string or plural is present in English (`values/strings.xml`) and all localized files (`values-hi`, `values-mr`, `values-gu`, `values-ta`, `values-zh-rCN`).
 - [ ] No user-visible text is hardcoded in Java code or XML layouts.
-- [ ] Placeholders and format arguments (for example, `%1$s`), plurals, and escaping are preserved in EN, HI, and MR.
-- [ ] Removed strings have been removed from all three language files.
-- [ ] I checked the affected screens in English, Hindi, and Marathi for missing text, truncation, and layout problems.
-- [ ] Any Hindi or Marathi wording I am unsure about is noted below for native-speaker review.
+- [ ] Placeholders and format arguments (for example, `%1$s`), plurals, and escaping are preserved across all locales.
+- [ ] Removed strings have been removed from all locale files.
+- [ ] I checked the affected screens for missing text, truncation, and layout problems.
+- [ ] Any wording I am unsure about is noted below for native-speaker review.
 
 Translation notes:
 

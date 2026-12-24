@@ -32,7 +32,7 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: Check Translation Parity (en/hi/mr/gu/ta)
+      - name: Check Translation Parity (en/hi/mr/gu/ta/zh-CN)
         run: python3 scripts/check_translations.py
 
       - name: Run Unit Tests with Coverage
