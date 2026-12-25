@@ -651,4 +651,39 @@
     <string name="toast_pantry_item_saved">Pantry item saved</string>
     <string name="toast_pantry_item_deleted">Pantry item removed</string>
     <string name="toast_pantry_name_required">Enter an item name.</string>
+
+    <!-- Context-aware FAB and grocery creation dialog -->
+    <string name="action_new_grocery_item">New Grocery Item</string>
+    <string name="desc_new_grocery_item">Add grocery item</string>
+    <string name="action_new_pantry_item">New Pantry Item</string>
+    <string name="dialog_new_grocery_item">Add to Grocery List</string>
+    <string name="grocery_create_manual">Manual</string>
+    <string name="grocery_create_recipe">From Recipe</string>
+    <string name="grocery_create_pantry">From Pantry</string>
+    <string name="grocery_create_manual_hint">Add a single item by name.</string>
+    <string name="grocery_create_select_recipe">Select a recipe</string>
+    <string name="grocery_create_recipe_hint">Choose a recipe and select the ingredients to add.</string>
+    <string name="grocery_create_pantry_hint">Select staples already saved in your pantry.</string>
+    <string name="source_pantry">Pantry</string>
+    <string name="toast_grocery_name_required">Enter an item name.</string>
+    <string name="toast_grocery_select_items">Select at least one item.</string>
+    <string name="toast_grocery_added_count">Added %1$d item(s)</string>
+
+    <!-- Pantry photo recognition -->
+    <string name="pantry_photo_recognize">Take photo &amp; recognize</string>
+    <string name="pantry_photo_recognizing">Identifying items with AI…</string>
+    <string name="pantry_photo_hint">Select the items to save:</string>
+    <string name="pantry_photo_empty">No items recognized. Enter them manually below.</string>
+    <string name="pantry_photo_error">Photo recognition failed</string>
+    <string name="pantry_recognized_format">%1$s (%2$s)</string>
+    <string name="toast_pantry_items_added">Added %1$d pantry item(s)</string>
+
+    <!-- MiMo TTS read-aloud engine -->
+    <string name="settings_mimo_tts_header">MiMo TTS</string>
+    <string name="settings_mimo_tts_label">Use Xiaomi MiMo TTS</string>
+    <string name="settings_mimo_tts_summary">Synthesize cooking steps with Xiaomi MiMo TTS instead of the device voice. Requires a MiMo API key.</string>
+    <string name="settings_mimo_api_key_hint">MiMo API key</string>
+    <string name="settings_mimo_voice_hint">Voice (e.g. mimo_default, 冰糖, 茉莉, Mia)</string>
+    <string name="mimo_tts_error_not_configured">Set a MiMo API key in Settings first</string>
+    <string name="mimo_tts_error_playback">MiMo TTS playback failed</string>
 </resources>

@@ -6,4 +6,7 @@
     <cache-path
         name="shared_bundles"
         path="shared_bundles/" />
+    <cache-path
+        name="pantry_photos"
+        path="pantry_photos/" />
 </paths>

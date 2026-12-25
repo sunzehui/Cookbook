@@ -145,7 +145,7 @@ public class CoreFlowsUiTest {
         try (ActivityScenario<MainActivity> ignored = ActivityScenario.launch(MainActivity.class)) {
             onView(withId(R.id.btnPantry)).perform(click());
             onView(withId(R.id.tvPantryTitle)).check(matches(isDisplayed()));
-            onView(withId(R.id.btnPantryAdd)).check(matches(isDisplayed()));
+            onView(withId(R.id.fabAddRecipe)).check(matches(isDisplayed()));
 
             pressBack();
             onView(withId(R.id.etSearch)).check(matches(isDisplayed()));

@@ -5,6 +5,8 @@ package com.example.annapurna;
 
 import android.Manifest;
 import android.content.Intent;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
@@ -99,6 +101,8 @@ public class SettingsFragment extends Fragment {
 
         rgAppearance = binding.rgAppearance;
         rgThemes = binding.rgThemes;
+
+        setUpMimoTtsControls();
 
         binding.btnBack.setOnClickListener(v -> requireActivity().finish());
 
@@ -457,6 +461,28 @@ public class SettingsFragment extends Fragment {
                 });
             }
         });
+    }
+
+    private void setUpMimoTtsControls() {
+        binding.switchMimoTts.setChecked(MimoTtsConfig.isEnabled(requireContext()));
+        binding.etMimoTtsApiKey.setText(MimoTtsConfig.getApiKey(requireContext()));
+        binding.etMimoTtsVoice.setText(MimoTtsConfig.getVoice(requireContext()));
+
+        TextWatcher saveOnChange = new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
+            @Override public void afterTextChanged(Editable s) {
+                MimoTtsConfig.save(requireContext(), binding.switchMimoTts.isChecked(),
+                        binding.etMimoTtsApiKey.getText().toString(),
+                        binding.etMimoTtsVoice.getText().toString());
+            }
+        };
+        binding.etMimoTtsApiKey.addTextChangedListener(saveOnChange);
+        binding.etMimoTtsVoice.addTextChangedListener(saveOnChange);
+        binding.switchMimoTts.setOnCheckedChangeListener((button, checked) ->
+                MimoTtsConfig.save(requireContext(), checked,
+                        binding.etMimoTtsApiKey.getText().toString(),
+                        binding.etMimoTtsVoice.getText().toString()));
     }
 
     private void setUpBackupReminderControls() {

@@ -7,6 +7,7 @@ import android.Manifest;
 import android.app.DatePickerDialog;
 import android.content.pm.PackageManager;
 import android.graphics.Paint;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -14,11 +15,9 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.inputmethod.EditorInfo;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ImageButton;
-import android.widget.LinearLayout;
 import android.widget.PopupMenu;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -28,22 +27,25 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
+import androidx.core.content.FileProvider;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.annapurna.databinding.DialogPantryItemBinding;
 import com.example.annapurna.databinding.FragmentPantryBinding;
-import com.google.android.material.button.MaterialButton;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
+import java.io.File;
 import java.text.DateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.function.Consumer;
 
@@ -78,12 +80,23 @@ public class PantryFragment extends Fragment {
     private List<PantryItemEntity> allPantryItems = new ArrayList<>();
     private int currentFilter = FILTER_ALL;
     private boolean askedNotificationPermissionThisSession = false;
+    private DialogPantryItemBinding createDialogBinding;
+    private File pendingPhotoFile;
 
     private final ActivityResultLauncher<String> notificationPermissionLauncher =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), isGranted -> {
                 if (Boolean.TRUE.equals(isGranted) && diskExecutor != null) {
                     diskExecutor.execute(() -> PantryExpiryNotifier.checkAndNotify(
                             requireContext().getApplicationContext()));
+                }
+            });
+
+    private final ActivityResultLauncher<Uri> takePhotoLauncher =
+            registerForActivityResult(new ActivityResultContracts.TakePicture(), success -> {
+                if (success && pendingPhotoFile != null && createDialogBinding != null) {
+                    recognizePantryPhoto(createDialogBinding, pendingPhotoFile);
+                } else if (createDialogBinding != null) {
+                    createDialogBinding.pbPantryPhoto.setVisibility(View.GONE);
                 }
             });
 
@@ -106,7 +119,6 @@ public class PantryFragment extends Fragment {
             binding.btnPantryBack.setOnClickListener(v -> requireActivity().finish());
         }
 
-        binding.btnPantryAdd.setOnClickListener(v -> showPantryItemDialog(null));
         binding.btnPantryClearSearch.setOnClickListener(v -> binding.etPantrySearch.setText(""));
         binding.etPantrySearch.addTextChangedListener(new android.text.TextWatcher() {
             @Override
@@ -289,127 +301,218 @@ public class PantryFragment extends Fragment {
         onPantryExpiryChanged();
     }
 
+    /** Opens the creation dialog from the host activity's context-aware FAB. */
+    public void showCreateDialog() {
+        if (isAdded()) showPantryItemDialog(null);
+    }
+
     private void showPantryItemDialog(@Nullable PantryItemEntity item) {
         boolean editing = item != null;
-        float density = getResources().getDisplayMetrics().density;
-        int pad = (int) (20 * density);
-        LinearLayout root = new LinearLayout(requireContext());
-        root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(pad, pad / 2, pad, 0);
+        DialogPantryItemBinding dialog = DialogPantryItemBinding.inflate(getLayoutInflater());
+        if (!editing) createDialogBinding = dialog;
+        dialog.btnPantryPhoto.setVisibility(editing ? View.GONE : View.VISIBLE);
 
-        EditText etName = new EditText(requireContext());
-        etName.setHint(R.string.hint_pantry_item);
-        etName.setSingleLine(true);
-        etName.setImeOptions(EditorInfo.IME_ACTION_NEXT);
-        if (editing && item.getName() != null) etName.setText(item.getName());
-        root.addView(etName);
-
-        EditText etQuantity = new EditText(requireContext());
-        etQuantity.setHint(R.string.hint_pantry_quantity);
-        etQuantity.setSingleLine(true);
-        etQuantity.setImeOptions(EditorInfo.IME_ACTION_DONE);
-        if (editing && item.getQuantity() != null
-                && !GroceryGroupingHelper.PANTRY_IN_STOCK.equals(item.getQuantity().trim())) {
-            etQuantity.setText(item.getQuantity());
+        if (editing) {
+            if (item.getName() != null) dialog.etPantryName.setText(item.getName());
+            if (item.getQuantity() != null
+                    && !GroceryGroupingHelper.PANTRY_IN_STOCK.equals(item.getQuantity().trim())) {
+                dialog.etPantryQuantity.setText(item.getQuantity());
+            }
         }
-        root.addView(etQuantity);
 
         Long[] selectedExpiry = {editing ? item.getExpiryDateMillis() : null};
-        LinearLayout expiryRow = new LinearLayout(requireContext());
-        expiryRow.setOrientation(LinearLayout.HORIZONTAL);
-        expiryRow.setPadding(0, (int) (8 * density), 0, 0);
-        MaterialButton btnExpiryDate = new MaterialButton(requireContext(), null,
-                com.google.android.material.R.attr.materialButtonOutlinedStyle);
-        btnExpiryDate.setMinHeight((int) (48 * density));
-        MaterialButton btnClearExpiry = new MaterialButton(requireContext(), null,
-                com.google.android.material.R.attr.materialButtonOutlinedStyle);
-        btnClearExpiry.setText(R.string.pantry_expiry_clear_date);
-        btnClearExpiry.setMinHeight((int) (48 * density));
         Runnable updateExpiryButtons = () -> {
             if (selectedExpiry[0] == null) {
-                btnExpiryDate.setText(R.string.pantry_expiry_date_optional);
-                btnClearExpiry.setVisibility(View.GONE);
+                dialog.btnPantryExpiryDate.setText(R.string.pantry_expiry_date_optional);
+                dialog.btnPantryClearExpiry.setVisibility(View.GONE);
             } else {
-                btnExpiryDate.setText(getString(R.string.pantry_expiry_date_format,
+                dialog.btnPantryExpiryDate.setText(getString(R.string.pantry_expiry_date_format,
                         DateFormat.getDateInstance(DateFormat.MEDIUM,
                                 LanguageHelper.effectiveLocale(requireContext()))
                                 .format(new Date(selectedExpiry[0]))));
-                btnClearExpiry.setVisibility(View.VISIBLE);
+                dialog.btnPantryClearExpiry.setVisibility(View.VISIBLE);
             }
         };
-        btnExpiryDate.setOnClickListener(v -> showExpiryDatePicker(selectedExpiry[0], picked -> {
+        dialog.btnPantryExpiryDate.setOnClickListener(v -> showExpiryDatePicker(selectedExpiry[0], picked -> {
             selectedExpiry[0] = picked;
             updateExpiryButtons.run();
         }));
-        btnClearExpiry.setOnClickListener(v -> {
+        dialog.btnPantryClearExpiry.setOnClickListener(v -> {
             selectedExpiry[0] = null;
             updateExpiryButtons.run();
         });
         updateExpiryButtons.run();
-        expiryRow.addView(btnExpiryDate, new LinearLayout.LayoutParams(
-                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        expiryRow.addView(btnClearExpiry);
-        root.addView(expiryRow);
 
-        TextView txtHelp = new TextView(requireContext());
-        txtHelp.setText(R.string.pantry_expiry_dialog_hint);
-        txtHelp.setTextSize(12f);
-        txtHelp.setPadding(0, (int) (8 * density), 0, 0);
-        root.addView(txtHelp);
+        dialog.btnPantryPhoto.setOnClickListener(v -> launchPantryCamera(dialog));
 
         new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(editing ? R.string.pantry_edit_title : R.string.pantry_add_title)
-                .setView(root)
-                .setPositiveButton(R.string.action_save, (dialog, which) -> {
-                    String name = etName.getText() != null ? etName.getText().toString().trim() : "";
-                    if (name.isEmpty()) {
-                        Toast.makeText(requireContext(), R.string.toast_label_name_required,
+                .setView(dialog.getRoot())
+                .setPositiveButton(R.string.action_save, (d, which) -> {
+                    List<PantryItemEntity> candidates = collectPantryCandidates(dialog, item,
+                            selectedExpiry[0]);
+                    if (candidates.isEmpty()) {
+                        Toast.makeText(requireContext(), R.string.toast_pantry_name_required,
                                 Toast.LENGTH_SHORT).show();
                         return;
                     }
-                    String quantity = etQuantity.getText() != null
-                            ? etQuantity.getText().toString().trim() : "";
-                    if (quantity.isEmpty()) quantity = GroceryGroupingHelper.PANTRY_IN_STOCK;
-                    Long expiryMillis = selectedExpiry[0];
-                    final String finalName = name;
-                    final String finalQuantity = quantity;
-                    final int editingId = editing ? item.getId() : -1;
-                    diskExecutor.execute(() -> {
-                        List<PantryItemEntity> existing = db.pantryDao().getAllPantryItemsList();
-                        for (PantryItemEntity candidate : existing) {
-                            if (candidate.getId() == editingId) continue;
-                            if (candidate.getName() != null
-                                    && candidate.getName().trim().equalsIgnoreCase(finalName)) {
-                                requireActivity().runOnUiThread(() -> {
-                                    if (!isActivityUnavailable()) {
-                                        Toast.makeText(requireContext(),
-                                                R.string.toast_pantry_already_exists,
-                                                Toast.LENGTH_SHORT).show();
-                                    }
-                                });
-                                return;
-                            }
-                        }
-                        PantryItemEntity entity = editing ? item : new PantryItemEntity();
-                        entity.setName(finalName);
-                        entity.setQuantity(finalQuantity);
-                        entity.setExpiryDateMillis(expiryMillis);
-                        if (editing) {
-                            db.pantryDao().updatePantryItem(entity);
-                        } else {
-                            db.pantryDao().insertPantryItem(entity);
-                        }
-                        onPantryExpiryChanged();
-                        requireActivity().runOnUiThread(() -> {
-                            if (!isActivityUnavailable()) {
-                                Toast.makeText(requireContext(),
-                                        R.string.toast_pantry_item_saved, Toast.LENGTH_SHORT).show();
-                            }
-                        });
-                    });
+                    savePantryCandidates(candidates, editing ? item.getId() : -1,
+                            selectedExpiry[0] != null);
+                    if (!editing) createDialogBinding = null;
                 })
                 .setNegativeButton(R.string.action_cancel, null)
+                .setOnDismissListener(d -> {
+                    if (createDialogBinding == dialog) createDialogBinding = null;
+                })
                 .show();
+    }
+
+    private void launchPantryCamera(DialogPantryItemBinding dialog) {
+        AiAgentConfig config = AiAgentConfig.load(requireContext());
+        if (!config.isConfigured()) {
+            Toast.makeText(requireContext(), R.string.ai_error_not_configured,
+                    Toast.LENGTH_LONG).show();
+            return;
+        }
+        File dir = new File(requireContext().getCacheDir(), "pantry_photos");
+        if (!dir.exists() && !dir.mkdirs()) {
+            Toast.makeText(requireContext(), R.string.pantry_photo_error, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        File photo = new File(dir, "pantry_" + System.currentTimeMillis() + ".jpg");
+        Uri uri = FileProvider.getUriForFile(requireContext(),
+                requireContext().getPackageName() + ".fileprovider", photo);
+        pendingPhotoFile = photo;
+        dialog.pbPantryPhoto.setVisibility(View.VISIBLE);
+        dialog.tvPantryPhotoStatus.setText(R.string.pantry_photo_recognizing);
+        dialog.tvPantryPhotoStatus.setVisibility(View.VISIBLE);
+        try {
+            takePhotoLauncher.launch(uri);
+        } catch (Exception e) {
+            dialog.pbPantryPhoto.setVisibility(View.GONE);
+            Toast.makeText(requireContext(), R.string.pantry_photo_error, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    /** Calls the configured vision model and lists recognized items as selectable checkboxes. */
+    private void recognizePantryPhoto(DialogPantryItemBinding dialog, File photo) {
+        AiAgentConfig config = AiAgentConfig.load(requireContext());
+        dialog.pbPantryPhoto.setVisibility(View.VISIBLE);
+        dialog.tvPantryPhotoStatus.setText(R.string.pantry_photo_recognizing);
+        dialog.tvPantryPhotoStatus.setVisibility(View.VISIBLE);
+        diskExecutor.execute(() -> {
+            try {
+                List<AiVisionClient.RecognizedItem> recognized =
+                        AiVisionClient.recognizePhoto(config, photo);
+                requireActivity().runOnUiThread(() -> {
+                    if (isActivityUnavailable() || createDialogBinding != dialog) return;
+                    dialog.pbPantryPhoto.setVisibility(View.GONE);
+                    dialog.layoutPantryRecognized.removeAllViews();
+                    dialog.layoutPantryRecognized.setVisibility(View.VISIBLE);
+                    if (recognized.isEmpty()) {
+                        dialog.tvPantryPhotoStatus.setText(R.string.pantry_photo_empty);
+                        return;
+                    }
+                    dialog.tvPantryPhotoStatus.setText(R.string.pantry_photo_hint);
+                    for (AiVisionClient.RecognizedItem recognizedItem : recognized) {
+                        CheckBox box = new CheckBox(requireContext());
+                        String label = recognizedItem.quantity.isEmpty()
+                                ? recognizedItem.name
+                                : getString(R.string.pantry_recognized_format,
+                                        recognizedItem.name, recognizedItem.quantity);
+                        box.setText(label);
+                        box.setTag(recognizedItem);
+                        box.setChecked(true);
+                        dialog.layoutPantryRecognized.addView(box);
+                    }
+                });
+            } catch (Exception e) {
+                requireActivity().runOnUiThread(() -> {
+                    if (isActivityUnavailable()) return;
+                    dialog.pbPantryPhoto.setVisibility(View.GONE);
+                    dialog.tvPantryPhotoStatus.setText(
+                            e.getMessage() != null ? e.getMessage()
+                                    : getString(R.string.pantry_photo_error));
+                });
+            }
+        });
+    }
+
+    private List<PantryItemEntity> collectPantryCandidates(DialogPantryItemBinding dialog,
+                                                           @Nullable PantryItemEntity editingItem,
+                                                           Long expiryMillis) {
+        List<PantryItemEntity> candidates = new ArrayList<>();
+        String name = dialog.etPantryName.getText() != null
+                ? dialog.etPantryName.getText().toString().trim() : "";
+        String quantity = dialog.etPantryQuantity.getText() != null
+                ? dialog.etPantryQuantity.getText().toString().trim() : "";
+        if (editingItem != null) {
+            if (!name.isEmpty()) {
+                editingItem.setName(name);
+                editingItem.setQuantity(quantity.isEmpty()
+                        ? GroceryGroupingHelper.PANTRY_IN_STOCK : quantity);
+                editingItem.setExpiryDateMillis(expiryMillis);
+                candidates.add(editingItem);
+            }
+            return candidates;
+        }
+        if (!name.isEmpty()) {
+            PantryItemEntity manual = new PantryItemEntity();
+            manual.setName(name);
+            manual.setQuantity(quantity.isEmpty()
+                    ? GroceryGroupingHelper.PANTRY_IN_STOCK : quantity);
+            manual.setExpiryDateMillis(expiryMillis);
+            candidates.add(manual);
+        }
+        for (int i = 0; i < dialog.layoutPantryRecognized.getChildCount(); i++) {
+            View child = dialog.layoutPantryRecognized.getChildAt(i);
+            if (child instanceof CheckBox && ((CheckBox) child).isChecked()
+                    && child.getTag() instanceof AiVisionClient.RecognizedItem) {
+                AiVisionClient.RecognizedItem recognized = (AiVisionClient.RecognizedItem) child.getTag();
+                PantryItemEntity entity = new PantryItemEntity();
+                entity.setName(recognized.name);
+                entity.setQuantity(recognized.quantity.isEmpty()
+                        ? GroceryGroupingHelper.PANTRY_IN_STOCK : recognized.quantity);
+                entity.setExpiryDateMillis(expiryMillis);
+                candidates.add(entity);
+            }
+        }
+        return candidates;
+    }
+
+    private void savePantryCandidates(List<PantryItemEntity> candidates, int editingId,
+                                      boolean hasExpiry) {
+        diskExecutor.execute(() -> {
+            List<PantryItemEntity> existing = db.pantryDao().getAllPantryItemsList();
+            Set<String> existingNames = new java.util.HashSet<>();
+            for (PantryItemEntity current : existing) {
+                if (current.getId() != editingId && current.getName() != null) {
+                    existingNames.add(current.getName().trim().toLowerCase(Locale.ROOT));
+                }
+            }
+            List<PantryItemEntity> toInsert = new ArrayList<>();
+            for (PantryItemEntity candidate : candidates) {
+                String key = candidate.getName() == null ? ""
+                        : candidate.getName().trim().toLowerCase(Locale.ROOT);
+                if (key.isEmpty() || !existingNames.add(key)) continue;
+                toInsert.add(candidate);
+            }
+            if (editingId > 0 && !candidates.isEmpty()) {
+                db.pantryDao().updatePantryItem(candidates.get(0));
+            }
+            if (!toInsert.isEmpty()) {
+                db.pantryDao().insertPantryItems(toInsert);
+            }
+            if (hasExpiry) onPantryExpiryChanged();
+            requireActivity().runOnUiThread(() -> {
+                if (!isActivityUnavailable()) {
+                    String message = editingId > 0
+                            ? getString(R.string.toast_pantry_item_saved)
+                            : getString(R.string.toast_pantry_items_added, toInsert.size());
+                    Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
+                }
+            });
+        });
     }
 
     private void showExpiryDatePicker(Long currentMillis, Consumer<Long> onPicked) {

@@ -218,10 +218,6 @@ public class MainActivity extends BaseActivity {
         binding.btnSurpriseMe.setOnClickListener(v -> openRandomRecipe());
         binding.btnSortRecipes.setOnClickListener(this::showSortMenu);
 
-        binding.fabAddRecipe.setOnClickListener(v -> {
-            ShortcutManagerCompat.reportShortcutUsed(this, SHORTCUT_ADD_RECIPE);
-            startActivity(new Intent(MainActivity.this, AddRecipeActivity.class));
-        });
         binding.btnEmptyAddRecipe.setOnClickListener(v -> {
             ShortcutManagerCompat.reportShortcutUsed(this, SHORTCUT_ADD_RECIPE);
             startActivity(new Intent(MainActivity.this, AddRecipeActivity.class));
@@ -373,12 +369,58 @@ public class MainActivity extends BaseActivity {
         tx.commitNow();
 
         updateBottomNavSelection();
+        updatePrimaryFab(tab);
         if (backToRecipesCallback != null) {
             backToRecipesCallback.setEnabled(tab != TAB_RECIPES);
         }
         if (changed) {
             AccessibilityUtils.announce(binding.getRoot(), getString(tabLabelRes(tab)));
         }
+    }
+
+    /** The FAB belongs to the active tab instead of always offering New Recipe. */
+    private void updatePrimaryFab(int tab) {
+        if (tab == TAB_PLANNER) {
+            binding.fabAddRecipe.setVisibility(View.GONE);
+            return;
+        }
+        binding.fabAddRecipe.setVisibility(View.VISIBLE);
+        binding.fabAddRecipe.extend();
+        int textRes;
+        int descRes;
+        int iconRes;
+        if (tab == TAB_GROCERY) {
+            textRes = R.string.action_new_grocery_item;
+            descRes = R.string.desc_new_grocery_item;
+            iconRes = R.drawable.ic_grocery_list;
+        } else if (tab == TAB_PANTRY) {
+            textRes = R.string.action_new_pantry_item;
+            descRes = R.string.desc_add_pantry_item;
+            iconRes = R.drawable.ic_pantry;
+        } else {
+            textRes = R.string.action_new_recipe;
+            descRes = R.string.desc_new_recipe;
+            iconRes = R.drawable.ic_add;
+        }
+        binding.fabAddRecipe.setText(textRes);
+        binding.fabAddRecipe.setContentDescription(getString(descRes));
+        binding.fabAddRecipe.setIconResource(iconRes);
+        binding.fabAddRecipe.setOnClickListener(v -> {
+            if (tab == TAB_GROCERY) {
+                Fragment fragment = getTabFragment(TAB_GROCERY);
+                if (fragment instanceof GroceryListFragment) {
+                    ((GroceryListFragment) fragment).showCreateDialog();
+                }
+            } else if (tab == TAB_PANTRY) {
+                Fragment fragment = getTabFragment(TAB_PANTRY);
+                if (fragment instanceof PantryFragment) {
+                    ((PantryFragment) fragment).showCreateDialog();
+                }
+            } else {
+                ShortcutManagerCompat.reportShortcutUsed(this, SHORTCUT_ADD_RECIPE);
+                startActivity(new Intent(MainActivity.this, AddRecipeActivity.class));
+            }
+        });
     }
 
     private String tabTag(int tab) {

@@ -4,6 +4,8 @@
 package com.example.annapurna;
 
 import android.Manifest;
+import android.media.AudioAttributes;
+import android.media.MediaPlayer;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
@@ -38,6 +40,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.io.File;
+import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -79,6 +82,8 @@ public class RecipeDetailActivity extends BaseActivity {
     private int recipeId = -1;
     private RecipeEntity currentRecipe;
     private TextToSpeech textToSpeech;
+    private MediaPlayer mimoMediaPlayer;
+    private int mimoRequestId = 0;
     private boolean isTtsReady = false;
     private Locale ttsLocale = Locale.getDefault();
     private boolean ttsUsedFallbackLanguage = false;
@@ -668,6 +673,12 @@ public class RecipeDetailActivity extends BaseActivity {
     }
 
     private void initTextToSpeech() {
+        if (MimoTtsClient.isAvailable(this)) {
+            // MiMo TTS streams synthesized WAV audio over HTTP instead of using
+            // the platform on-device TextToSpeech engine.
+            isTtsReady = true;
+            return;
+        }
         textToSpeech = new TextToSpeech(this, status -> {
             if (status == TextToSpeech.SUCCESS && textToSpeech != null) {
                 // Read aloud follows the selected app language. Hindi uses a
@@ -762,10 +773,12 @@ public class RecipeDetailActivity extends BaseActivity {
     }
 
     private void speakStepAt(int index) {
-        if (instructionSteps.isEmpty() || textToSpeech == null || !isTtsReady) {
-            Toast.makeText(this,
-                    instructionSteps.isEmpty() ? R.string.toast_no_instructions_tts : R.string.toast_tts_not_ready,
-                    Toast.LENGTH_SHORT).show();
+        if (instructionSteps.isEmpty()) {
+            Toast.makeText(this, R.string.toast_no_instructions_tts, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (!MimoTtsClient.isAvailable(this) && (textToSpeech == null || !isTtsReady)) {
+            Toast.makeText(this, R.string.toast_tts_not_ready, Toast.LENGTH_SHORT).show();
             return;
         }
         currentStepIndex = RecipeDetailHelper.clampStepIndex(index, instructionSteps.size());
@@ -777,12 +790,87 @@ public class RecipeDetailActivity extends BaseActivity {
                 getString(R.string.tts_step_indicator,
                         currentStepIndex + 1, instructionSteps.size()),
                 instructionSteps.get(currentStepIndex), ttsLocale);
-        textToSpeech.speak(stepText, TextToSpeech.QUEUE_FLUSH, null,
-                TTS_STEP_UTTERANCE_PREFIX + currentStepIndex);
         binding.btnSpeakInstructions.setText(R.string.action_stop_reading);
+        if (MimoTtsClient.isAvailable(this)) {
+            speakWithMimo(stepText);
+        } else {
+            textToSpeech.speak(stepText, TextToSpeech.QUEUE_FLUSH, null,
+                    TTS_STEP_UTTERANCE_PREFIX + currentStepIndex);
+        }
+    }
+
+    private void speakWithMimo(String stepText) {
+        stopMimoPlayback();
+        final int requestId = mimoRequestId;
+        MimoTtsClient.synthesize(this, stepText, new MimoTtsClient.Callback() {
+            @Override
+            public void onSuccess(File audioFile) {
+                if (isFinishing() || isDestroyed() || requestId != mimoRequestId) return;
+                MediaPlayer player = new MediaPlayer();
+                mimoMediaPlayer = player;
+                player.setAudioAttributes(new AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                        .build());
+                player.setOnCompletionListener(mp -> runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed() || requestId != mimoRequestId) return;
+                    if (isTtsPlayingAll && currentStepIndex + 1 < instructionSteps.size()) {
+                        speakStepAt(currentStepIndex + 1);
+                    } else {
+                        isTtsPlayingAll = false;
+                        binding.btnSpeakInstructions.setText(R.string.action_read_aloud);
+                    }
+                }));
+                player.setOnErrorListener((mp, what, extra) -> {
+                    onMimoPlaybackError(requestId, getString(R.string.mimo_tts_error_playback));
+                    return true;
+                });
+                try {
+                    player.setDataSource(audioFile.getAbsolutePath());
+                    player.prepare();
+                    player.start();
+                } catch (IOException e) {
+                    onMimoPlaybackError(requestId, getString(R.string.mimo_tts_error_playback));
+                }
+            }
+
+            @Override
+            public void onError(String message) {
+                onMimoPlaybackError(requestId, message);
+            }
+        });
+    }
+
+    private void onMimoPlaybackError(int requestId, String message) {
+        if (isFinishing() || isDestroyed() || requestId != mimoRequestId) return;
+        stopMimoPlayback();
+        isTtsPlayingAll = false;
+        binding.btnSpeakInstructions.setText(R.string.action_read_aloud);
+        Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+    }
+
+    private void stopMimoPlayback() {
+        mimoRequestId++;
+        if (mimoMediaPlayer != null) {
+            mimoMediaPlayer.release();
+            mimoMediaPlayer = null;
+        }
     }
 
     private void toggleSpeakInstructions() {
+        if (MimoTtsClient.isAvailable(this)) {
+            if (isTtsPlayingAll || (mimoMediaPlayer != null && mimoMediaPlayer.isPlaying())) {
+                stopMimoPlayback();
+                isTtsPlayingAll = false;
+                binding.btnSpeakInstructions.setText(R.string.action_read_aloud);
+            } else if (!instructionSteps.isEmpty()) {
+                isTtsPlayingAll = true;
+                speakStepAt(currentStepIndex);
+            } else {
+                Toast.makeText(this, R.string.toast_no_instructions_tts, Toast.LENGTH_SHORT).show();
+            }
+            return;
+        }
         if (textToSpeech == null || !isTtsReady) {
             Toast.makeText(this, R.string.toast_tts_not_ready, Toast.LENGTH_SHORT).show();
             return;
@@ -1272,6 +1360,7 @@ public class RecipeDetailActivity extends BaseActivity {
         if (timerController != null) {
             timerController.destroy();
         }
+        stopMimoPlayback();
         if (textToSpeech != null) {
             textToSpeech.stop();
             textToSpeech.shutdown();

@@ -41,16 +41,6 @@
             android:text="@string/nav_pantry"
             android:textColor="?attr/kitchenTextMain"
             android:textSize="22sp" />
-
-        <ImageButton
-            android:id="@+id/btnPantryAdd"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/desc_add_pantry_item"
-            android:padding="12dp"
-            android:src="@drawable/ic_add"
-            app:tint="?attr/kitchenAccent" />
     </LinearLayout>
 
     <!-- At-a-glance pantry summary -->

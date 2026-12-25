@@ -638,4 +638,39 @@
     <string name="toast_pantry_item_saved">已保存储藏室食材</string>
     <string name="toast_pantry_item_deleted">已移除储藏室食材</string>
     <string name="toast_pantry_name_required">请输入食材名称。</string>
+
+    <!-- 上下文 FAB 与购物清单新建窗口 -->
+    <string name="action_new_grocery_item">新建购物项</string>
+    <string name="desc_new_grocery_item">添加购物清单项</string>
+    <string name="action_new_pantry_item">新建食材</string>
+    <string name="dialog_new_grocery_item">添加到购物清单</string>
+    <string name="grocery_create_manual">手动添加</string>
+    <string name="grocery_create_recipe">关联食谱</string>
+    <string name="grocery_create_pantry">从储藏库</string>
+    <string name="grocery_create_manual_hint">按名称添加单个条目。</string>
+    <string name="grocery_create_select_recipe">选择食谱</string>
+    <string name="grocery_create_recipe_hint">选择食谱并勾选要添加的食材。</string>
+    <string name="grocery_create_pantry_hint">勾选储藏室中已有的常备食材。</string>
+    <string name="source_pantry">储藏库</string>
+    <string name="toast_grocery_name_required">请输入条目名称。</string>
+    <string name="toast_grocery_select_items">请至少选择一项。</string>
+    <string name="toast_grocery_added_count">已添加 %1$d 项</string>
+
+    <!-- 储藏库拍照识别 -->
+    <string name="pantry_photo_recognize">拍照识别食材</string>
+    <string name="pantry_photo_recognizing">正在通过 AI 识别食材…</string>
+    <string name="pantry_photo_hint">勾选要保存的食材：</string>
+    <string name="pantry_photo_empty">未识别到食材，请在下方手动填写。</string>
+    <string name="pantry_photo_error">拍照识别失败</string>
+    <string name="pantry_recognized_format">%1$s（%2$s）</string>
+    <string name="toast_pantry_items_added">已添加 %1$d 项食材</string>
+
+    <!-- 小米 MiMo TTS 朗读 -->
+    <string name="settings_mimo_tts_header">小米 MiMo 语音朗读</string>
+    <string name="settings_mimo_tts_label">使用小米 MiMo TTS 朗读</string>
+    <string name="settings_mimo_tts_summary">使用小米 MiMo TTS 合成朗读步骤，替代系统本地语音。需要填写 MiMo API 密钥。</string>
+    <string name="settings_mimo_api_key_hint">MiMo API 密钥</string>
+    <string name="settings_mimo_voice_hint">音色（如 mimo_default、冰糖、茉莉、Mia）</string>
+    <string name="mimo_tts_error_not_configured">请先到设置中填写 MiMo API 密钥</string>
+    <string name="mimo_tts_error_playback">MiMo TTS 播放失败</string>
 </resources>

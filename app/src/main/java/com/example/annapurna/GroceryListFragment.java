@@ -16,6 +16,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.widget.CheckBox;
+import android.widget.CompoundButton;
 import android.widget.ImageButton;
 import android.widget.PopupMenu;
 import android.widget.TextView;
@@ -31,11 +32,15 @@ import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.annapurna.databinding.ActivityGroceryListBinding;
+import com.example.annapurna.databinding.DialogGroceryCreateBinding;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 import java.util.concurrent.ExecutorService;
 
 public class GroceryListFragment extends Fragment {
@@ -393,6 +398,179 @@ public class GroceryListFragment extends Fragment {
         } else {
             startActivity(new Intent(requireContext(), PantryActivity.class));
         }
+    }
+
+    /** Dedicated creation window opened from the host activity's context-aware FAB. */
+    public void showCreateDialog() {
+        if (!isAdded()) return;
+        DialogGroceryCreateBinding dialog = DialogGroceryCreateBinding.inflate(getLayoutInflater());
+        final List<RecipeEntity>[] recipesHolder = new List[]{new ArrayList<>()};
+        final String[] selectedRecipe = {""};
+
+        dialog.chipGroupGroceryMode.setOnCheckedStateChangeListener((group, checkedIds) -> {
+            int id = checkedIds.isEmpty() ? View.NO_ID : checkedIds.get(0);
+            dialog.layoutGroceryManual.setVisibility(
+                    id == R.id.chipGroceryManual ? View.VISIBLE : View.GONE);
+            dialog.layoutGroceryRecipe.setVisibility(
+                    id == R.id.chipGroceryRecipe ? View.VISIBLE : View.GONE);
+            dialog.layoutGroceryPantry.setVisibility(
+                    id == R.id.chipGroceryPantry ? View.VISIBLE : View.GONE);
+            if (id == R.id.chipGroceryRecipe) {
+                loadRecipesForCreateDialog(dialog, recipesHolder, selectedRecipe);
+            } else if (id == R.id.chipGroceryPantry) {
+                loadPantryForCreateDialog(dialog);
+            }
+        });
+
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.dialog_new_grocery_item)
+                .setView(dialog.getRoot())
+                .setPositiveButton(R.string.action_add, (d, which) ->
+                        submitCreateDialog(dialog, selectedRecipe[0]))
+                .setNegativeButton(R.string.action_cancel, null)
+                .show();
+    }
+
+    private void loadRecipesForCreateDialog(DialogGroceryCreateBinding dialog,
+                                            List<RecipeEntity>[] recipesHolder,
+                                            String[] selectedRecipe) {
+        diskExecutor.execute(() -> {
+            List<RecipeEntity> recipes = db.recipeDao().getAllRecipesList();
+            requireActivity().runOnUiThread(() -> {
+                if (isActivityUnavailable()) return;
+                recipesHolder[0] = recipes;
+                dialog.btnChooseGroceryRecipe.setOnClickListener(v -> {
+                    if (recipes.isEmpty()) {
+                        Toast.makeText(requireContext(), R.string.toast_no_recipes_add_first,
+                                Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    String[] names = new String[recipes.size()];
+                    for (int i = 0; i < recipes.size(); i++) names[i] = recipes.get(i).getName();
+                    new MaterialAlertDialogBuilder(requireContext())
+                            .setTitle(R.string.grocery_create_select_recipe)
+                            .setItems(names, (picker, which) -> {
+                                RecipeEntity recipe = recipes.get(which);
+                                selectedRecipe[0] = recipe.getName();
+                                dialog.btnChooseGroceryRecipe.setText(recipe.getName());
+                                renderIngredientCheckboxes(dialog, recipe);
+                            })
+                            .setNegativeButton(R.string.action_cancel, null)
+                            .show();
+                });
+            });
+        });
+    }
+
+    private void renderIngredientCheckboxes(DialogGroceryCreateBinding dialog, RecipeEntity recipe) {
+        dialog.layoutGroceryRecipeIngredients.removeAllViews();
+        for (String line : parseIngredientLines(recipe.getIngredients())) {
+            CheckBox box = new CheckBox(requireContext());
+            box.setText(line);
+            box.setTag(line);
+            box.setChecked(true);
+            dialog.layoutGroceryRecipeIngredients.addView(box);
+        }
+    }
+
+    /** Splits a recipe's ingredient text into clean, deduplicated lines. */
+    static List<String> parseIngredientLines(String ingredients) {
+        List<String> lines = new ArrayList<>();
+        Set<String> seen = new HashSet<>();
+        if (ingredients == null) return lines;
+        for (String raw : ingredients.split("\n|,")) {
+            String clean = raw.trim().replaceAll("^[•\\-\\*]\\s*", "").trim();
+            if (!clean.isEmpty() && seen.add(clean.toLowerCase(Locale.ROOT))) {
+                lines.add(clean);
+            }
+        }
+        return lines;
+    }
+
+    private void loadPantryForCreateDialog(DialogGroceryCreateBinding dialog) {
+        if (dialog.layoutGroceryPantryItems.getChildCount() > 0) return;
+        diskExecutor.execute(() -> {
+            List<PantryItemEntity> items = db.pantryDao().getAvailablePantryItemsList();
+            requireActivity().runOnUiThread(() -> {
+                if (isActivityUnavailable()) return;
+                dialog.layoutGroceryPantryItems.removeAllViews();
+                if (items.isEmpty()) {
+                    TextView empty = new TextView(requireContext());
+                    empty.setText(R.string.pantry_empty_hint);
+                    empty.setTextColor(ThemeHelper.resolveColorAttr(
+                            requireContext(), R.attr.kitchenTextSecondary));
+                    dialog.layoutGroceryPantryItems.addView(empty);
+                    return;
+                }
+                for (PantryItemEntity item : items) {
+                    CheckBox box = new CheckBox(requireContext());
+                    box.setText(item.getName());
+                    box.setTag(item.getName());
+                    dialog.layoutGroceryPantryItems.addView(box);
+                }
+            });
+        });
+    }
+
+    private void submitCreateDialog(DialogGroceryCreateBinding dialog, String selectedRecipe) {
+        int mode = dialog.chipGroupGroceryMode.getCheckedChipId();
+        List<String> names = new ArrayList<>();
+        String source;
+        if (mode == R.id.chipGroceryRecipe) {
+            source = selectedRecipe;
+            for (int i = 0; i < dialog.layoutGroceryRecipeIngredients.getChildCount(); i++) {
+                View child = dialog.layoutGroceryRecipeIngredients.getChildAt(i);
+                if (child instanceof CompoundButton && ((CompoundButton) child).isChecked()
+                        && child.getTag() instanceof String) {
+                    names.add((String) child.getTag());
+                }
+            }
+        } else if (mode == R.id.chipGroceryPantry) {
+            source = getString(R.string.source_pantry);
+            for (int i = 0; i < dialog.layoutGroceryPantryItems.getChildCount(); i++) {
+                View child = dialog.layoutGroceryPantryItems.getChildAt(i);
+                if (child instanceof CompoundButton && ((CompoundButton) child).isChecked()
+                        && child.getTag() instanceof String) {
+                    names.add((String) child.getTag());
+                }
+            }
+        } else {
+            source = getString(R.string.source_manual_add);
+            String name = dialog.etCreateGroceryName.getText() != null
+                    ? dialog.etCreateGroceryName.getText().toString().trim() : "";
+            if (!name.isEmpty()) names.add(name);
+        }
+
+        if (names.isEmpty()) {
+            Toast.makeText(requireContext(),
+                    mode == R.id.chipGroceryManual
+                            ? R.string.toast_grocery_name_required
+                            : R.string.toast_grocery_select_items,
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        diskExecutor.execute(() -> {
+            Set<String> existingKeys = new HashSet<>();
+            for (GroceryItemEntity item : db.groceryDao().getAllGroceryItemsList()) {
+                if (item.getName() != null) {
+                    existingKeys.add(item.getName().trim().toLowerCase(Locale.ROOT));
+                }
+            }
+            RecipeDetailHelper.GroceryInsertPlan plan =
+                    RecipeDetailHelper.planGroceryInsert(names, existingKeys, source);
+            if (!plan.itemsToAdd.isEmpty()) {
+                db.groceryDao().insertGroceryItems(plan.itemsToAdd);
+            }
+            final int added = plan.itemsToAdd.size();
+            requireActivity().runOnUiThread(() -> {
+                if (!isActivityUnavailable()) {
+                    Toast.makeText(requireContext(),
+                            getString(R.string.toast_grocery_added_count, added),
+                            Toast.LENGTH_SHORT).show();
+                }
+            });
+        });
     }
 
     private static class GroceryAdapter extends ListAdapter<GroceryItemEntity, GroceryAdapter.ViewHolder> {

@@ -33,6 +33,9 @@ public interface PantryDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     long insertPantryItem(PantryItemEntity item);
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    void insertPantryItems(List<PantryItemEntity> items);
+
     @Update
     void updatePantryItem(PantryItemEntity item);
 

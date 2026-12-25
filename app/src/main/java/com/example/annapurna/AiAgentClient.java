@@ -28,7 +28,7 @@ public final class AiAgentClient {
 
     private static final int MAX_ROUNDS = 5;
     private static final int MAX_DESCRIPTION_LENGTH = 4000;
-    private static final int MAX_RESPONSE_BYTES = 2 * 1024 * 1024;
+    private static final int MAX_RESPONSE_BYTES = 8 * 1024 * 1024;
     private static final int CONNECT_TIMEOUT_MS = 15000;
     private static final int READ_TIMEOUT_MS = 60000;
 
