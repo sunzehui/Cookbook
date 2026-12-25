@@ -4,7 +4,9 @@
 package com.example.annapurna;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 /**
@@ -22,27 +24,30 @@ public final class GroceryGroupingHelper {
     private GroceryGroupingHelper() {
     }
 
-    /**
-     * Default mode keeps the stored order. A-Z puts unpurchased items first,
-     * then compares trimmed names, newest first on ties. Input is not mutated.
-     */
+    static String sourceOf(GroceryItemEntity item) {
+        return item.getSource() == null ? "" : item.getSource().trim();
+    }
+
     public static List<GroceryItemEntity> sortGroceryItems(
             List<GroceryItemEntity> items, int sortMode) {
-        List<GroceryItemEntity> sorted = items != null ? new ArrayList<>(items) : new ArrayList<>();
-        if (sortMode == SORT_AZ) {
-            sorted.sort((a, b) -> {
-                if (a == null && b == null) return 0;
-                if (a == null) return 1;
-                if (b == null) return -1;
-                int purchasedCmp = Boolean.compare(a.isPurchased(), b.isPurchased());
-                if (purchasedCmp != 0) {
-                    return purchasedCmp;
-                }
-                String nameA = a.getName() != null ? a.getName().trim() : "";
-                String nameB = b.getName() != null ? b.getName().trim() : "";
-                int nameCmp = nameA.compareToIgnoreCase(nameB);
-                return nameCmp != 0 ? nameCmp : Integer.compare(b.getId(), a.getId());
-            });
+        List<GroceryItemEntity> sorted = new ArrayList<>();
+        if (items == null) return sorted;
+        Map<String, List<GroceryItemEntity>> groups = new LinkedHashMap<>();
+        for (GroceryItemEntity item : items) {
+            if (item != null) {
+                groups.computeIfAbsent(sourceOf(item), key -> new ArrayList<>()).add(item);
+            }
+        }
+        for (List<GroceryItemEntity> group : groups.values()) {
+            if (sortMode == SORT_AZ) {
+                group.sort((a, b) -> {
+                    String nameA = a.getName() != null ? a.getName().trim() : "";
+                    String nameB = b.getName() != null ? b.getName().trim() : "";
+                    int cmp = nameA.compareToIgnoreCase(nameB);
+                    return cmp != 0 ? cmp : Integer.compare(b.getId(), a.getId());
+                });
+            }
+            sorted.addAll(group);
         }
         return sorted;
     }
@@ -111,15 +116,19 @@ public final class GroceryGroupingHelper {
 
     /** True when a pantry item already carries this name (case-insensitive). */
     public static boolean hasPantryDuplicate(List<PantryItemEntity> items, String name) {
+        return findPantryItem(items, name) != null;
+    }
+
+    static PantryItemEntity findPantryItem(List<PantryItemEntity> items, String name) {
         if (items != null && name != null) {
             for (PantryItemEntity item : items) {
                 if (item != null && item.getName() != null
                         && item.getName().trim().equalsIgnoreCase(name)) {
-                    return true;
+                    return item;
                 }
             }
         }
-        return false;
+        return null;
     }
 
     /**

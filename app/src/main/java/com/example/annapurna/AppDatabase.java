@@ -26,6 +26,23 @@ public abstract class AppDatabase extends RoomDatabase {
     public abstract PantryDao pantryDao();
     public abstract RecipeLabelDao recipeLabelDao();
 
+    void setGroceryPurchased(GroceryItemEntity item, boolean purchased) {
+        runInTransaction(() -> {
+            if (groceryDao().updatePurchasedStatus(item.getId(), purchased) == 0 || !purchased) return;
+            String name = item.getName() == null ? "" : item.getName().trim();
+            if (name.isEmpty()) return;
+            PantryDao pantry = pantryDao();
+            PantryItemEntity existing = GroceryGroupingHelper.findPantryItem(
+                    pantry.getAllPantryItemsList(), name);
+            if (existing == null) {
+                pantry.insertPantryItem(new PantryItemEntity(name, GroceryGroupingHelper.PANTRY_IN_STOCK));
+            } else if (!existing.isAvailable()) {
+                existing.setAvailable(true);
+                pantry.updatePantryItem(existing);
+            }
+        });
+    }
+
     public static final Migration MIGRATION_5_6 = new Migration(5, 6) {
         @Override
         public void migrate(@NonNull SupportSQLiteDatabase database) {

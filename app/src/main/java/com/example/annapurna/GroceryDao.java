@@ -16,7 +16,7 @@ import java.util.List;
 @Dao
 public interface GroceryDao {
 
-    @Query("SELECT * FROM grocery_items ORDER BY isPurchased ASC, id DESC")
+    @Query("SELECT * FROM grocery_items ORDER BY id DESC")
     LiveData<List<GroceryItemEntity>> getAllGroceryItems();
 
     @Query("SELECT * FROM grocery_items ORDER BY isPurchased ASC, id DESC")
@@ -32,7 +32,7 @@ public interface GroceryDao {
     void updateGroceryItem(GroceryItemEntity item);
 
     @Query("UPDATE grocery_items SET isPurchased = :isPurchased WHERE id = :id")
-    void updatePurchasedStatus(int id, boolean isPurchased);
+    int updatePurchasedStatus(int id, boolean isPurchased);
 
     @Delete
     void deleteGroceryItem(GroceryItemEntity item);

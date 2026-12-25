@@ -45,17 +45,6 @@
                 android:textColor="?attr/kitchenTextMain"
                 android:textSize="15sp"
                 tools:text="Ingredient Item" />
-
-            <TextView
-                android:id="@+id/tvGrocerySource"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:fontFamily="sans-serif"
-                android:importantForAccessibility="no"
-                android:textColor="?attr/kitchenTextSecondary"
-                android:textSize="12sp"
-                tools:text="Source: Recipe Name" />
         </LinearLayout>
 
         <ImageButton
