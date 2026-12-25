@@ -2,20 +2,20 @@
 <resources>
 
     <!-- App Information -->
-    <string name="app_name">Annapurna</string>
+    <string name="app_name">饭总裁</string>
     <string name="app_tagline">Ghar ke swaad ki apni kitaab.</string>
     <string name="version_label">Version %1$s</string>
 
     <!-- Splash & About Screen -->
     <string name="creator_credit">Made by Shashank Singh · View on GitHub</string>
-    <string name="title_about">About Annapurna</string>
+    <string name="title_about">About 饭总裁</string>
     <string name="about_developer_title">Behind the app</string>
     <string name="about_developer_name">Shashank Singh</string>
-    <string name="about_developer_bio">I built Annapurna because family recipes deserve better than getting lost in old chat threads. I wanted one place for the dishes I grew up eating, weekly meal plans, and Mom\'s small cooking tips.\n\nMost of the app came together over chai and late nights, along with a few phone calls home to check whether the dal needs one whistle or three.</string>
+    <string name="about_developer_bio">I built 饭总裁 because family recipes deserve better than getting lost in old chat threads. I wanted one place for the dishes I grew up eating, weekly meal plans, and Mom\'s small cooking tips.\n\nMost of the app came together over chai and late nights, along with a few phone calls home to check whether the dal needs one whistle or three.</string>
     <string name="about_mothers_tribute_title">For the mothers who taught us to cook</string>
-    <string name="about_mothers_tribute_body">No matter how tired or busy she is, Mom still walks into the kitchen and makes sure everyone eats well.\n\nMost of us never learned to cook from measuring spoons. We learned by standing beside our mothers, tasting as we went, and hearing &quot;just add a little more salt.&quot;\n\nI made Annapurna with my own mother in mind, so her recipes, little habits, and care stay close even when we are away from home.</string>
+    <string name="about_mothers_tribute_body">No matter how tired or busy she is, Mom still walks into the kitchen and makes sure everyone eats well.\n\nMost of us never learned to cook from measuring spoons. We learned by standing beside our mothers, tasting as we went, and hearing &quot;just add a little more salt.&quot;\n\nI made 饭总裁 with my own mother in mind, so her recipes, little habits, and care stay close even when we are away from home.</string>
     <string name="about_license_title">Open Source &amp; License</string>
-    <string name="about_license_summary">Annapurna is open-source software released under the MIT License.\nCopyright © 2026 Shashank Singh</string>
+    <string name="about_license_summary">饭总裁 is based on Annapurna, open-source software released under the MIT License.\nCopyright © 2026 Shashank Singh</string>
     <string name="about_action_view_license">MIT License</string>
     <string name="about_action_source_code">Source Code</string>
     <string name="toast_open_link_failed">Could not open link. No app found to handle it.</string>
@@ -232,7 +232,7 @@
     <string name="toast_recipe_deleted">Recipe deleted</string>
     <string name="toast_local_video_access_error">Cannot access local video file.</string>
     <string name="toast_local_video_load_error">Failed to load local video file</string>
-    <string name="share_footer">Shared via Annapurna</string>
+    <string name="share_footer">Shared via 饭总裁</string>
     <string name="share_recipe_chooser">Share Recipe via</string>
     <string name="unit_toggle_original">Units: Original</string>
     <string name="unit_toggle_metric">Units: Metric (g/ml)</string>
@@ -329,7 +329,7 @@
     <string name="action_view_grocery_list">View Grocery List</string>
     <string name="toast_no_meals_to_share">No meals planned to share</string>
     <string name="label_flexible_rest">Flexible / Rest</string>
-    <string name="share_meal_plan_footer">Planned with Annapurna</string>
+    <string name="share_meal_plan_footer">Planned with 饭总裁</string>
     <string name="share_meal_plan_chooser">Share Weekly Meal Plan via</string>
     <string name="dialog_share_meal_plan_title">Share Meal Plan</string>
     <string name="option_share_selected_day">Share %1$s\'s Plan</string>
@@ -408,8 +408,8 @@
     <string name="desc_play_video">Play recipe video</string>
     <string name="desc_recipe_hero">Recipe photo</string>
 
-    <string name="about_annapurna_title">Mata Annapurna</string>
-    <string name="about_annapurna_desc">Named after Goddess Annapurna, the Hindu goddess of food and nourishment. In Sanskrit, \'Anna\' means food and \'Purna\' means complete. The name carries a simple wish that no home or kitchen ever goes hungry.</string>
+    <string name="about_annapurna_title">About the name</string>
+    <string name="about_annapurna_desc">饭总裁 (\'Meal CEO\') — the one in charge of the household\'s three meals a day. May it keep your recipes, meal plans and grocery lists all neatly in order.</string>
 
     <!-- Launcher App Shortcuts -->
     <string name="shortcut_add_recipe_short">Add Recipe</string>
@@ -443,10 +443,10 @@
     <string name="option_export_json">Lightweight Data Only (.json)</string>
     <string name="action_check_for_updates">Check for Updates</string>
     <string name="toast_checking_for_updates">Checking for updates…</string>
-    <string name="toast_latest_version">Annapurna is up to date (v%1$s)</string>
+    <string name="toast_latest_version">饭总裁 is up to date (v%1$s)</string>
     <string name="toast_update_check_failed">Could not check for updates. Please check your connection and try again.</string>
     <string name="update_available_dialog_title">Update Available</string>
-    <string name="update_available_dialog_msg">A new version of Annapurna (v%1$s) is available. Would you like to download the latest update now?</string>
+    <string name="update_available_dialog_msg">A new version of 饭总裁 (v%1$s) is available. Would you like to download the latest update now?</string>
     <string name="action_download_update">Download Update</string>
     <string name="update_available_format">New Update Available (%1$s)</string>
 
@@ -686,4 +686,21 @@
     <string name="settings_mimo_voice_hint">Voice (e.g. mimo_default, 冰糖, 茉莉, Mia)</string>
     <string name="mimo_tts_error_not_configured">Set a MiMo API key in Settings first</string>
     <string name="mimo_tts_error_playback">MiMo TTS playback failed</string>
+
+    <!-- Pantry bulk import & item images -->
+    <string name="pantry_import_button">Bulk import</string>
+    <string name="pantry_import_title">Bulk import pantry items</string>
+    <string name="pantry_import_desc">Paste pantry items prepared by an AI below to import several items at once. Or tap “Copy AI prompt”, send it to your AI assistant, and paste its reply back here.</string>
+    <string name="pantry_import_copy_prompt">Copy AI prompt</string>
+    <string name="pantry_import_prompt_copied">Prompt copied - send it to your AI</string>
+    <string name="pantry_import_hint">Paste the JSON returned by the AI here</string>
+    <string name="pantry_import_format_hint">Format: {\"items\":[{\"name\":\"Eggs\",\"quantity\":\"12\",\"expiryDate\":\"2027-01-20\"},{\"name\":\"Soy sauce\"}]} - name is required; quantity and expiryDate (YYYY-MM-DD) are optional.</string>
+    <string name="pantry_import_empty">Paste the JSON returned by the AI first</string>
+    <string name="pantry_import_invalid">Could not parse: %1$s</string>
+    <string name="pantry_import_nothing">No valid items found (each entry needs a name)</string>
+    <string name="pantry_import_confirm">Import</string>
+    <string name="pantry_import_ai_prompt">Organize the pantry items I describe below into strictly valid JSON. Output only the JSON, with no explanations or extra text.\nFormat: {\"items\":[{\"name\":\"item name (required)\",\"quantity\":\"amount (optional, e.g. 2 kg, 1 bottle)\",\"expiryDate\":\"expiry date (optional, YYYY-MM-DD)\"}]}\nOmit quantity when you are unsure. Today is %1$s.\nThe pantry items I describe:</string>
+    <string name="pantry_image_button">Upload image</string>
+    <string name="pantry_image_remove">Remove image</string>
+    <string name="pantry_image_pick_failed">Could not save the image</string>
 </resources>

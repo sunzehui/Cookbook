@@ -1,277 +1,128 @@
-# Annapurna - Family Cookbook, Meal Planner & Kitchen Assistant
+# 饭总裁
 
-[![Android CI](https://github.com/ShashankS1011/Annapurna/actions/workflows/android.yml/badge.svg)](https://github.com/ShashankS1011/Annapurna/actions/workflows/android.yml)
-[![PR Quality & Hygiene](https://github.com/ShashankS1011/Annapurna/actions/workflows/pr-quality.yml/badge.svg)](https://github.com/ShashankS1011/Annapurna/actions/workflows/pr-quality.yml)
-[![Release Verification](https://github.com/ShashankS1011/Annapurna/actions/workflows/release-verification.yml/badge.svg)](https://github.com/ShashankS1011/Annapurna/actions/workflows/release-verification.yml)
-[![CodeQL](https://github.com/ShashankS1011/Annapurna/actions/workflows/codeql.yml/badge.svg)](https://github.com/ShashankS1011/Annapurna/actions/workflows/codeql.yml)
-[![Latest Release](https://img.shields.io/github/v/release/ShashankS1011/Annapurna?label=Release&color=2EA44F)](https://github.com/ShashankS1011/Annapurna/releases/latest)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Platform: Android 7.0+](https://img.shields.io/badge/Platform-Android%207.0%2B-blue?logo=android)](https://www.android.com)
-[![Good First Issues](https://img.shields.io/github/issues/ShashankS1011/Annapurna/good%20first%20issue?color=7057ff&label=good%20first%20issues)](https://github.com/ShashankS1011/Annapurna/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
-
-**Annapurna** is an offline-first, zero-tracker native Android app built to preserve generational family recipes, organize 7-day meal schedules, manage grocery and pantry lists, and assist hands-free cooking in the kitchen. The cookbook, planner, grocery/pantry lists, and cooking tools all work with no connection at all; the network is used only when you explicitly ask for it - importing a recipe link, streaming a linked video, checking for an app update, or downloading an on-device translation language pack. Built with Java 11, Room Persistence Library (Schema v9), MVVM architecture, Material Components, and Jetpack Media3 ExoPlayer.
-
-![Annapurna Showcase Banner](docs/social-preview-m3.png)
+**饭总裁** 是一个离线优先、无广告、无账号、无统计的原生 Android 菜谱本与厨房助手：收藏和整理菜谱、安排每周膳食、管理购物清单和储藏室，并在做饭时提供分步指引、计时和语音朗读。菜谱、计划、清单和储藏室完全离线可用；只有在你主动操作时才会联网（导入食谱链接、在线播放链接视频、检查更新、下载端侧翻译语言包）。
 
 ---
 
-## Why Annapurna?
+## 主要功能
 
-| Privacy First & Works Offline | Your Hands-Free Cooking Partner | Smart Recipe & Meal Hub |
-| :--- | :--- | :--- |
-| No ads, no account sign-ups, and zero tracking. Your recipes and meal plans stay safely on your phone, never on a distant cloud server. You can back up or move your cookbook anytime with one tap. | Cook stress-free with built-in timers, step-by-step voice instructions, and a screen that stays awake while your hands are messy. Cooking for a bigger crowd? Scale ingredient portions instantly with a single tap. | Save recipes instantly from YouTube, Instagram Reels, or your favorite food blogs using just a link. Plan your weekly meals in seconds, watch recipe videos right inside the app, and automatically generate your grocery shopping list. |
+### 菜谱本
+- 结构化保存食材、步骤、备料/烹饪时间、基础份数、难度、厨师、场合、私房小贴士和营养数据
+- 分类、自定义标签、关键词搜索，排序（最新、名称、最快、收藏）以及「随便看看」随机选菜
+- 平板/大屏自动切换双栏布局；删除支持撤销；未保存修改有离开提醒
 
----
+### 导入与翻译
+- 粘贴或分享 **YouTube、Instagram、TikTok、Facebook、X、Pinterest** 链接或普通食谱网页，自动提取标题、作者、封面、时间、份数、食材、步骤和备注
+- 可选端侧翻译（ML Kit，文字不出设备）：English / हिन्दी / मराठी / ગુજરાતી / தமிழ் / 简体中文，原文保留在备注里
+- 支持从相册添加菜谱照片、上传本地视频，内置 Media3 ExoPlayer 播放与 YouTube / Instagram 内嵌播放
 
-## Download & Install
+### AI 菜谱助手
+- 可选功能：在设置里填入你自己的 AI 接口（OpenAI 兼容 API）后，可以用自然语言描述菜谱，由 AI 按应用的结构化格式生成并导入
+- 支持「食品柜拍照识别」：拍一张食材照片，AI 列出识别到的食材供勾选入库
 
-[![Download APK](https://img.shields.io/badge/Download_APK-v2.15.0-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShashankS1011/Annapurna/releases/tag/v2.15.0)
-[![Obtainium Ready](https://img.shields.io/badge/Track_Updates-Obtainium-6750A4?style=for-the-badge&logo=android&logoColor=white)](https://obtainium.imranr.dev/)
+### 烹饪模式
+- 全屏分步指引、上一步/下一步、保持屏幕常亮
+- 语音朗读步骤（系统 TTS，可选小米 MiMo TTS，需自备 API 密钥）
+- 倒计时 / 秒表计时，后台到点通知
+- 份量缩放与单位换算，只把缺少的食材送去购物清单
+- 菜谱可导出为纯文本、Markdown、可打印 HTML 或带媒体的 `.zip` 菜谱包
 
-* **Direct APK:** [Download v2.15.0 APK](https://github.com/ShashankS1011/Annapurna/releases/download/v2.15.0/Annapurna-v2.15.0.apk) | [Latest Release](https://github.com/ShashankS1011/Annapurna/releases/latest) | [All Releases](https://github.com/ShashankS1011/Annapurna/releases)
-* **Auto-Update with [Obtainium](https://obtainium.imranr.dev/):** Tap **Add App** in Obtainium and paste `https://github.com/ShashankS1011/Annapurna` to receive automatic GitHub release updates directly on your phone.
+### 膳食计划与桌面小组件
+- 每周 7 天 × 早餐 / 午餐 / 加餐 / 晚餐，实时统计每日热量、蛋白质、碳水和脂肪
+- 搜索选菜、复制某一天、「撤销」恢复清空的格子、一键分享单日或整周计划
+- 桌面小组件显示今天的安排，跟随主题配色，点击直接打开食谱
 
----
+### 购物清单
+- 从食谱或整周膳食计划导入，自动跳过储藏室里已有的常备食材
+- 按来源分组，滑动移除带「撤销」，实时进度条，一键分享未购条目
+- 勾选已购后自动同步到储藏室；按词边界匹配储藏室条目
 
-## Screenshots
+### 储藏室
+- 记录常备食材、数量（可选）、是否有货、过期日期，到期前提醒
+- **食材图片**：新建 / 编辑食材时可上传图片，列表显示缩略图
+- **AI 批量导入**：把 AI 整理好的 JSON 粘贴进「批量导入」即可一次导入多个食材（格式见下）
 
-### Light Mode
-
-| Recipe Vault | Recipe Detail & Timers | Weekly Meal Planner | Grocery & Pantry List |
-| :---: | :---: | :---: | :---: |
-| ![Recipe Vault Light](fastlane/metadata/android/en-US/images/phoneScreenshots/1.png) | ![Recipe Detail Light](fastlane/metadata/android/en-US/images/phoneScreenshots/2.png) | ![Weekly Meal Planner Light](fastlane/metadata/android/en-US/images/phoneScreenshots/3.png) | ![Grocery Shopping List Light](fastlane/metadata/android/en-US/images/phoneScreenshots/4.png) |
-
-### Dark Mode
-
-| Hands-Free Cooking Mode | Add & Auto-Import Recipe | Settings & Spice Themes | Recipe Vault (Dark Mode) |
-| :---: | :---: | :---: | :---: |
-| ![Hands-Free Cooking Mode Dark](fastlane/metadata/android/en-US/images/phoneScreenshots/5.png) | ![Add and Auto-Import Recipe Dark](fastlane/metadata/android/en-US/images/phoneScreenshots/6.png) | ![Settings and Spice Themes Dark](fastlane/metadata/android/en-US/images/phoneScreenshots/7.png) | ![Recipe Vault Dark](fastlane/metadata/android/en-US/images/phoneScreenshots/8.png) |
-
----
-
-## App Video Walkthrough
-
-<div align="center">
-  <img src="docs/annapurna-demo.webp" alt="Annapurna App Video Walkthrough" width="380" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.3);" />
-  <br />
-  <br />
-  <sub>30-second Annapurna app video walkthrough created and contributed by <strong>Vishaal S</strong> (<a href="https://github.com/Butteryjam">@Butteryjam</a>). (<a href="https://github.com/ShashankS1011/Annapurna/releases/download/v2.12.2/annapurna-demo.mp4">Download HD MP4 Video</a>)</sub>
-</div>
-
----
-
-## Visual Showcase & Spice Themes
-
-Annapurna ships with 5 adaptive Spice Themes (`Kesar`, `Tulsi`, `Mitti`, `Masala`, and `Haldi`) supporting System Default, Light, and Dark appearance modes across activities and the home screen widget.
-
-![Annapurna Spice Themes Palette](docs/spice-themes-palette-m3.png)
+### 主题、备份与语言
+- 5 套香料主题（Kesar、Tulsi、Mitti、Masala、Haldi）× 浅色 / 深色 / 跟随系统
+- 可移植的 ZIP（含照片与视频）或轻量 JSON 备份导出 / 恢复，可设置定期备份提醒
+- 界面语言：English、हिन्दी、मराठी、ગુજરાતી、தமிழ்、简体中文
 
 ---
 
-## Application Architecture
+## 储藏室批量导入格式
 
-```mermaid
-graph TD
-    subgraph UI ["1. Presentation Layer (Activities, Widget & Adaptive Layout)"]
-        A["MainActivity & AdaptiveLayout - Vault, Search, Labels & Two-Pane"]
-        B["RecipeDetailActivity - Scaling, Timers, TTS & Media"]
-        C["MealPlannerActivity - 7-Day Schedule & Macros"]
-        D["GroceryListActivity - Checklist, Grouping & Pantry Expiry"]
-        E["SettingsActivity & TodayMealWidgetProvider - Themes, Language & Widget"]
-    end
+「批量导入」对话框里点「复制 AI 提示词」→ 发给任意 AI 并口述食材 → 把 AI 返回的 JSON 粘贴回来 → 点「导入」。
 
-    subgraph Logic ["2. Domain & Utility Layer (MVVM)"]
-        F["RecipeViewModel & RecipeRepository"]
-        G["RecipeScalerUtil, RecipeFilterHelper & RecipeDetailHelper"]
-        H["WebRecipeParserUtil, LinkParserUtil & ImportTranslationUtil"]
-        I["BackupHelper - Portable v3 ZIP + Photos & JSON Backup"]
-    end
-
-    subgraph Storage ["3. Offline Persistence Layer"]
-        J[("Room SQLite Database v8")]
-        K["Recipes, Labels, Meal Plans, Grocery Items & Pantry"]
-    end
-
-    subgraph Media ["4. Media & Platform Layer"]
-        L["Jetpack Media3 ExoPlayer & RecipeMediaController"]
-        M["YouTube/Instagram Embed WebView & TikTok/Facebook/X/Pinterest Links"]
-        N["CookingTimer, PantryExpiry & BackupReminder Receivers, TTS & Shortcuts"]
-    end
-
-    UI --> Logic
-    Logic --> Storage
-    Logic --> Media
+```json
+{
+  "items": [
+    { "name": "鸡蛋", "quantity": "12 个", "expiryDate": "2027-01-20" },
+    { "name": "生抽" }
+  ]
+}
 ```
 
----
+| 字段 | 必填 | 说明 |
+| --- | --- | --- |
+| `name` | 是 | 食材名称 |
+| `quantity` | 否 | 数量文字，不填默认为「有库存」 |
+| `expiryDate` | 否 | 过期日期，`YYYY-MM-DD`（也接受 `/`、`.`、`年月日`）；也接受 `expiryDateMillis`（毫秒时间戳） |
+| `available` | 否 | 是否有货，默认 `true`（也接受 `inStock`） |
 
-## Key Features
-
-### 1. Recipe Vault, Search, Sorting & Safe Undo
-* **Structured Family Vault:** Store ingredients, step-by-step instructions, prep/cook times, base servings, difficulty, chef credits, special occasions, secret family tips, and nutritional macros.
-* **Smart Search, Filters & Custom Labels:** Filter by category (`All`, `Favorites`, `Quick (<30m)`, `Breakfast`, `Main Course`, `Sweets`, `Snacks`, `Beverages`, `Side Dish`, `General`), filter or organize by custom user labels (`Manage Labels`), and search across recipe names, chefs, ingredients, labels, and occasions (`RecipeFilterHelper`).
-* **Responsive Two-Pane Adaptive Layout:** Automatically switches to a side-by-side list-and-detail layout on tablets and large screens (`AdaptiveLayout`) while preserving compact navigation on phones.
-* **Persistent Sorting, Surprise Me & One-Tap Duplicate:** Sort recipes by Newest First, Name (A-Z), Quickest First, or Favorites First, roll a random pick with **Surprise Me**, or duplicate any recipe into an editable copy right from the detail screen.
-* **Undo Protection & Media Cleanup:** Deleting a recipe offers an Undo Snackbar that restores both the recipe and its scheduled meal plan slots, while permanently removing orphaned local photos/videos once deletion is finalized.
-* **Unsaved Changes Guard:** Prevents accidental data loss when backing out of recipe edits.
-
-### 2. Local Recipe Photos, Social Media & Web Recipe Import
-* **Local Recipe Photo Picker:** Attach custom gallery photos (`Attach Recipe Photo`) copied safely into app vault storage alongside or without a video link.
-* **Automatic Video & Web Recipe Importer:** Pasting or sharing links from **YouTube, Instagram, TikTok, Facebook, X, Pinterest**, or recipe web pages automatically extracts the recipe title, creator/channel author name, cover thumbnail, prep/cook times, servings, structured ingredients, steps, and notes using linear-time parsing (`WebRecipeParserUtil` & `LinkParserUtil`).
-* **Optional On-Device Recipe Translation:** Automatically translates imported titles, ingredients, and steps into your selected app language (English, Hindi, Marathi, Gujarati, Tamil, or Simplified Chinese) using on-device ML Kit (`ImportTranslationUtil` & `MlKitMetadataTranslator`), while preserving the original text in recipe notes.
-* **Interactive Video Player & Vault Video Storage:** Uploaded gallery videos are copied safely into app storage so permissions never expire, display a cover thumbnail and tap-to-play overlay in Recipe Detail, and offer inline Media3 ExoPlayer (`Play Here`) with timestamp resume alongside `Open Player` and recipe card play indicators. YouTube and Instagram Reels feature inline `WebView` playback plus one-tap external app launch for all supported platforms.
-
-### 3. Hands-Free Cooking Assistant
-* **Full-Screen Step-by-Step Cooking Mode:** Distraction-free step reader with Previous/Next step navigation, TextToSpeech (`Read Step`), wake-lock toggle, synced timer bar with automatic step-duration quick-start detection, and an **Ingredients** quick-view bottom sheet showing scaled & converted checklists without leaving the step view.
-* **Dynamic Serving Size Scaler & Unit Converter:** Adjust servings on the fly and toggle ingredients between original kitchen units (cups, tbsp, tsp, fl oz, oz, lb) and metric equivalents (`ml`, `g`) in `RecipeDetailActivity`, sending only missing ingredients to your grocery list.
-* **Markdown, Printable HTML & Recipe Bundle Export:** Share any scaled recipe as plain text, Markdown, or a standalone `.zip` recipe bundle (with local media), or export styled `.md` / `.html` files via Android Storage Access Framework.
-* **Background-Safe Countdown & Stopwatch Timers:** Built-in timer supporting `elapsedRealtime` accuracy, quick countdown presets (`5m`, `10m`, `15m`, or custom duration), foreground alarm chime, and `TimerAlertReceiver` completion notifications when backgrounded.
-* **Step-by-Step Voice Assistant:** Android TextToSpeech reads instructions line by line with Previous/Next step controls and an inline active-step preview.
-
-### 4. Weekly Meal Planner & Home Screen Widget
-* **7-Day Schedule:** Plan Breakfast, Lunch, Snacks, and Dinner for every day of the week with live daily calorie, protein, carb, and fat totals.
-* **Searchable Planner & Quick Controls:** Search recipes directly inside slot pickers, duplicate a full day's meals with **Copy Day**, swipe/clear planned slots with Undo Snackbar recovery, clear the entire week with confirmation, or share either a single day or the weekly plan.
-* **Spice-Themed Actionable Widget:** AppWidget (`TodayMealWidgetProvider`) showing today's planned meals on the Android home screen, automatically styled to match your active Spice Theme and opening planned recipes directly on tap.
-
-### 5. Smart Grocery List, Grouping & Pantry Expiry Alerts
-* **Pantry-Aware Ingredient Import & Swipe-to-Remove:** Pick and send only missing recipe ingredients (pantry staples are pre-deselected automatically) or import the entire weekly meal plan without duplicating unpurchased entries, and swipe items left or right to remove with instant Undo Snackbar recovery.
-* **Word-Boundary Pantry Matching & Aisle Grouping:** Maintain your kitchen pantry staples with optional expiry dates (`PantryExpiryUtil`), check off matching grocery items automatically using whole-word regex boundaries, and group shopping items cleanly (`GroceryGroupingHelper`).
-* **Pantry Expiry Notifications:** Schedule daily reminders when pantry items expire within 3 days (`PantryExpiryNotifier`, `PantryExpiryReceiver`, `PantryExpiryBootReceiver`).
-* **Progress Tracking & Sharing:** Live shopping progress bar, strikethrough completion state, clear-purchased/clear-all actions, and one-tap sharing of unpurchased items.
-
-### 6. Themes, Portable ZIP Backup, Starter Vault & Localization
-* **5 Spice Themes + Appearance Modes:** Choose between Kesar (Saffron Orange), Tulsi (Botanical Green), Mitti (Terracotta Brown), Masala (Spiced Crimson), and Haldi (Turmeric Yellow), paired with Light, Dark, or System Default modes in Settings.
-* **Portable ZIP & JSON Backup with Reminders:** Export and import full backups as portable `.zip` archives (bundling `backup.json` + local `recipe_photos/` and optional `recipe_videos/` with Zip-Slip path validation) or lightweight `.json` files covering recipes, labels, meal plans, grocery items, and pantry staples with recipe ID remapping, plus configurable periodic backup reminders (`BackupReminderHelper`).
-* **Localized Starter Recipes & Multilingual Support:** Load 4 curated family starter recipes with duplicate protection directly from Settings in your active app language, with full **English**, **Hindi** (`values-hi`), **Marathi** (`values-mr`), **Gujarati** (`values-gu`), **Tamil** (`values-ta`), and **Simplified Chinese** (`values-zh-rCN`) UI support plus an in-app language picker (`LanguageHelper`, string parity enforced), Android 12+ SplashScreen API, Edge-to-Edge insets, dynamic launcher shortcuts, monochrome themed app icon, accessibility helpers (`AccessibilityUtils`), and 24dp Material vector icons throughout.
+- 也兼容顶层直接是数组 `[{...}, {...}]`、单个 `{ "name": ... }` 对象
+- AI 回复里夹带的说明文字、```json 代码块会自动剥离
+- 同名食材自动跳过；单次最多 500 条
 
 ---
 
-## Project Structure
+## 技术栈
+
+- Java 11，MVVM，Material 3
+- Room 数据库（schema v10），Media3 ExoPlayer，Glide，ML Kit 翻译
+- Android Gradle Plugin 9.5.3，Gradle 9.9.4，Gradle daemon JVM 25
+- `minSdk 24`（Android 7.0+），`compileSdk` / `targetSdk 37`
+
+---
+
+## 构建
+
+前置条件：
+
+- JDK 25（见 `gradle/gradle-daemon-jvm.properties`）
+- Android SDK Platform 37.0 与 Build-Tools 37.0.0
+
+```bash
+./gradlew assembleDebug          # 调试 APK
+./gradlew assembleRelease        # 发布 APK（默认未签名）
+./gradlew testDebugUnitTest      # 单元测试
+./gradlew lintDebug              # Android Lint
+```
+
+发布包如需可安装，请用 `zipalign -P 16 4` 对齐后再用 `apksigner` 签名。
+
+---
+
+## 目录结构
 
 ```
-Annapurna/
+Cookbook/
 ├── app/
-│   ├── schemas/com.example.annapurna.AppDatabase/   # Exported Room schemas (v5-v9)
+│   ├── schemas/                     # Room 导出的数据库 schema
 │   └── src/
 │       ├── main/
-│       │   ├── java/com/example/annapurna/
-│       │   │   ├── AboutActivity.java              # App story, attribution & MIT license view
-│       │   │   ├── AccessibilityUtils.java         # TalkBack announcements & focus helpers
-│       │   │   ├── AdaptiveLayout.java             # Responsive two-pane tablet/phone helper
-│       │   │   ├── AddRecipeActivity.java          # Create/edit recipes & multi-platform link UI
-│       │   │   ├── AddRecipeImportHelper.java      # Web URL fetch, translation & metadata merge
-│       │   │   ├── AnnapurnaApp.java               # App init, shortcuts & shared executor
-│       │   │   ├── AppDatabase.java                # Room database v8 & migrations
-│       │   │   ├── BackupHelper.java               # v3 portable ZIP (+photos/videos) & JSON backup
-│       │   │   ├── BackupReminderHelper.java       # Periodic backup reminder scheduler & state
-│       │   │   ├── BackupReminderReceiver.java     # Notification receiver for backup reminders
-│       │   │   ├── BaseActivity.java               # Dynamic Spice, language & appearance theming
-│       │   │   ├── CookingTimerController.java     # Stopwatch, countdown & step-duration detector
-│       │   │   ├── GreetingUtils.java              # Time-of-day chef greeting helper
-│       │   │   ├── GroceryDao.java / GroceryItemEntity.java / GroceryGroupingHelper.java
-│       │   │   ├── GroceryListActivity.java        # Shopping list, swipe undo, pantry & expiry UI
-│       │   │   ├── ImportHistoryStore.java / ImportQueueStore.java
-│       │   │   ├── ImportTranslationUtil.java / MlKitMetadataTranslator.java
-│       │   │   ├── LanguageHelper.java / TtsLanguageHelper.java  # Multi-locale & TTS routing
-│       │   │   ├── LinkParserUtil.java             # YouTube, Instagram, TikTok, Facebook, X & Pinterest URL parser
-│       │   │   ├── LocalMediaStorageHelper.java    # Safe size-bounded private photo/video copier
-│       │   │   ├── MainActivity.java               # Recipe vault, filters, search, sort & surprise
-│       │   │   ├── MealPlanDao.java / MealPlanEntity.java / MealPlanFormatterUtil.java
-│       │   │   ├── MealPlannerActivity.java        # 7-day planner, searchable picker, Copy Day & macros
-│       │   │   ├── MediaStorageCleanupUtil.java    # Orphaned local photo/video cleanup
-│       │   │   ├── PantryDao.java / PantryItemEntity.java / PantryExpiryUtil.java
-│       │   │   ├── PantryExpiryNotifier.java / PantryExpiryReceiver.java / PantryExpiryBootReceiver.java
-│       │   │   ├── RecipeAdapter.java / RecipeDao.java / RecipeEntity.java
-│       │   │   ├── RecipeDetailActivity.java / RecipeDetailHelper.java
-│       │   │   ├── RecipeFilterHelper.java         # Search, category & label filtering helper
-│       │   │   ├── RecipeLabelDao.java / RecipeLabelEntity.java / RecipeLabelCrossRef.java / RecipeLabelUtil.java
-│       │   │   ├── RecipeMediaController.java      # ExoPlayer, WebView embeds & fullscreen controller
-│       │   │   ├── RecipeRepository.java / RecipeViewModel.java
-│       │   │   ├── RecipeScalerUtil.java           # Scaling, metric conversion, Markdown/HTML & pantry helpers
-│       │   │   ├── RemoteThumbnailSaver.java       # Cached remote thumbnail downloader
-│       │   │   ├── SampleRecipeSeeder.java         # EN/HI/MR curated family starter recipes seeder
-│       │   │   ├── SettingsActivity.java           # Appearance, themes, language, backup & updates
-│       │   │   ├── ThemeHelper.java                # Preference keys & Spice theme resolution
-│       │   │   ├── TimerAlertReceiver.java         # Background countdown notification alert receiver
-│       │   │   ├── TodayMealWidgetProvider.java    # Spice-themed home screen widget
-│       │   │   ├── UpdateChecker.java              # GitHub release update check & Asset selection
-│       │   │   └── WebRecipeParserUtil.java        # Schema.org JSON-LD & OpenGraph parser
-│       │   └── res/
-│       │       ├── drawable/                       # Material 24dp vectors & adaptive assets
-│       │       ├── layout/                         # Screen, two-pane & widget XML layouts
-│       │       ├── values/                         # English strings, plurals, colors & themes
-│       │       ├── values-hi/                      # Hindi translations & plurals
-│       │       ├── values-mr/                      # Marathi translations & plurals
-│       │       ├── values-gu/                      # Gujarati translations & plurals
-│       │       ├── values-ta/                      # Tamil translations & plurals
-│       │       └── values-zh-rCN/                  # Simplified Chinese translations & plurals
-│       ├── test/                                   # Local JVM & Robolectric unit tests
-│       └── androidTest/                            # Instrumented Room, Backup, WebParser & Espresso UI tests
-├── docs/                                           # Demo media, banners, theme palette & technical notes
-├── .github/
-│   ├── ISSUE_TEMPLATE/                             # Bug report & feature request forms
-│   ├── pull_request_template.md                    # PR verification checklist
-│   ├── CODEOWNERS & dependabot.yml
-│   └── workflows/                                  # Android CI, PR quality, release, tag guard & CodeQL workflows
-├── .gitattributes                                  # Consistent LF/CRLF line endings across OSes
-├── CITATION.cff                                    # Citation metadata
-├── CODE_OF_CONDUCT.md                              # Contributor Covenant code of conduct
-├── CONTRIBUTING.md                                 # Contributor setup, CI checks & style guide
-├── PRIVACY_POLICY.md                               # On-device privacy policy
-├── SECURITY.md                                     # Vulnerability disclosure policy
-├── TRADEMARKS.md                                   # Brand & trademark guidelines
+│       │   ├── java/com/example/annapurna/   # 应用代码
+│       │   └── res/                          # 布局、drawable、多语言字符串
+│       ├── test/                    # JVM / Robolectric 单元测试
+│       └── androidTest/             # 仪器测试
+├── docs/                            # 文档与说明
+├── scripts/                         # 检查与生成脚本
 └── README.md
 ```
 
 ---
 
-## Getting Started
+## Fork 来源与许可
 
-### Prerequisites
-* Android Studio (Koala / Ladybug / Meerkat or newer)
-* JDK 17+ (compiling Java 11 bytecode via Gradle toolchain)
-* Android SDK Platform 37
-
-### Build & Verify
-```bash
-# Clone the repository
-git clone https://github.com/ShashankS1011/Annapurna.git
-cd Annapurna
-
-# Run local JVM unit tests
-./gradlew testDebugUnitTest
-
-# Run Android Lint checks
-./gradlew lintDebug
-
-# Build debug & release APKs
-./gradlew assembleDebug assembleRelease
-```
-
----
-
-## Contributing
-
-Contributions, translations, bug reports, and UI improvements are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, and check open [`good first issue`](https://github.com/ShashankS1011/Annapurna/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) tickets if you are looking for a great place to start.
-
----
-
-## Dedication
-
-Annapurna is a tribute to mothers everywhere—who, no matter what storms, exhaustion, or quiet worries they are carrying in their own lives, still step into the kitchen and cook something special for their loved ones every single time.
-
-This project is deeply inspired by my own mother, whose care, resilience, and unforgettable home-cooked meals turned everyday moments into lifelong memories.
-
----
-
-## Developer & Creator
-
-Created and maintained by **Shashank Singh** ([GitHub](https://github.com/ShashankS1011)).
-
----
-
-## License & Brand Policy
-
-- **Source Code:** Licensed under the [MIT License](./LICENSE).
-- **Promotional Media:** The official Annapurna promotional video(s) (including files in `/promo`, `docs/annapurna-demo.mp4`, and on official release channels) are **Copyright © 2026 Shashank Singh and Vishaal S. All Rights Reserved.** They are excluded from the MIT License and may not be altered or reused to promote forks or unofficial builds. See [promo/LICENSE](./promo/LICENSE).
-- **Name & Branding:** The **Annapurna** name and official branding are governed by our [Trademark & Brand Policy](./TRADEMARKS.md). You are free to fork and modify the code under MIT, but modified builds must not use the Annapurna name, logo, or promo materials in a way that implies endorsement or official status.
+- 本项目 fork 自 **[ShashankS1011/Annapurna](https://github.com/ShashankS1011/Annapurna)**（作者 Shashank Singh）。
+- 代码沿用原项目的 **MIT License**，原版权声明见 [LICENSE](./LICENSE)（Copyright © 2026 Shashank Singh）。
+- 应用名称、界面文案与功能已按本 fork 调整；本 fork 与原作者无关，不代表原项目的官方版本。

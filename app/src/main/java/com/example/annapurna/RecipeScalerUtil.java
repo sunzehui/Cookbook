@@ -413,7 +413,7 @@ public class RecipeScalerUtil {
             md.append("## Additional Notes\n").append(safeText(recipe.getCookingNotes())).append("\n\n");
         }
 
-        md.append("---\n*Exported from Annapurna*");
+        md.append("---\n*Exported from 饭总裁*");
         return md.toString().trim();
     }
 
@@ -497,7 +497,7 @@ public class RecipeScalerUtil {
                     .append(escapeHtml(safeText(recipe.getCookingNotes()))).append("</p>\n");
         }
 
-        html.append("<footer>Exported from Annapurna</footer>\n</body>\n</html>");
+        html.append("<footer>Exported from 饭总裁</footer>\n</body>\n</html>");
         return html.toString();
     }
 
@@ -505,7 +505,7 @@ public class RecipeScalerUtil {
         String cleanExt = safeText(extension).replace(".", "");
         if (cleanExt.isEmpty()) cleanExt = "md";
         String raw = safeText(recipeName);
-        if (raw.isEmpty()) return "Annapurna_Recipe." + cleanExt;
+        if (raw.isEmpty()) return "饭总裁_Recipe." + cleanExt;
 
         StringBuilder sb = new StringBuilder();
         boolean lastWasUnderscore = false;
@@ -523,7 +523,7 @@ public class RecipeScalerUtil {
         while (base.endsWith("_")) {
             base = base.substring(0, base.length() - 1);
         }
-        if (base.isEmpty()) base = "Annapurna_Recipe";
+        if (base.isEmpty()) base = "饭总裁_Recipe";
         return base + "." + cleanExt;
     }
 

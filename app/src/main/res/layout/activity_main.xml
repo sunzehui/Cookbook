@@ -344,7 +344,7 @@
                         android:contentDescription="@null"
                         android:importantForAccessibility="no"
                         android:src="@drawable/ic_handi_logo"
-                        app:tint="?attr/kitchenPrimary" />
+                        android:scaleType="centerInside" />
 
                     <TextView
                         android:id="@+id/txtEmptyTitle"

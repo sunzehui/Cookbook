@@ -60,7 +60,7 @@ public final class AiRecipeTools {
 
             @Override
             public String getDescription() {
-                return "Returns the Annapurna recipe JSON schema, allowed categories, difficulty values, "
+                return "Returns the 饭总裁 recipe JSON schema, allowed categories, difficulty values, "
                         + "and ingredient/instruction formatting rules before generating a recipe.";
             }
 
@@ -97,7 +97,7 @@ public final class AiRecipeTools {
 
             @Override
             public String getDescription() {
-                return "Validates and normalizes a structured recipe into Annapurna's exact backup JSON "
+                return "Validates and normalizes a structured recipe into 饭总裁's exact backup JSON "
                         + "format (a JSON object with a 'recipes' array). Does not write to the database.";
             }
 
@@ -145,7 +145,7 @@ public final class AiRecipeTools {
 
             @Override
             public String getDescription() {
-                return "Imports one or more Annapurna-format recipe JSON objects into the app's recipe "
+                return "Imports one or more 饭总裁-format recipe JSON objects into the app's recipe "
                         + "database, deduplicating against existing recipes. Call after generate_recipe.";
             }
 

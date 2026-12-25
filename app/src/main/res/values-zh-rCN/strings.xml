@@ -2,20 +2,20 @@
 <resources>
 
     <!-- App Information -->
-    <string name="app_name">安纳普尔纳</string>
+    <string name="app_name">饭总裁</string>
     <string name="app_tagline">家的味道，写进自己的食谱本。</string>
     <string name="version_label">版本 %1$s</string>
 
     <!-- Splash & About Screen -->
     <string name="creator_credit">由 Shashank Singh 制作 · 在 GitHub 查看</string>
-    <string name="title_about">关于安纳普尔纳</string>
+    <string name="title_about">关于饭总裁</string>
     <string name="about_developer_title">关于开发者</string>
     <string name="about_developer_name">Shashank Singh</string>
-    <string name="about_developer_bio">我创建安纳普尔纳，是因为家族食谱不该湮没在陈旧的聊天记录里。我想有一个地方，能收起从小吃到大的菜、每周的膳食计划，还有妈妈做菜时的小贴士。\n\n这个应用的大部分功能，是在喝着印度茶、熬着夜时一点点做出来的，中间还夹着几通打回家的电话，只为确认扁豆汤到底该响一次汽笛还是三次。</string>
+    <string name="about_developer_bio">我创建饭总裁，是因为家族食谱不该湮没在陈旧的聊天记录里。我想有一个地方，能收起从小吃到大的菜、每周的膳食计划，还有妈妈做菜时的小贴士。\n\n这个应用的大部分功能，是在喝着印度茶、熬着夜时一点点做出来的，中间还夹着几通打回家的电话，只为确认扁豆汤到底该响一次汽笛还是三次。</string>
     <string name="about_mothers_tribute_title">献给教会我们做饭的母亲</string>
-    <string name="about_mothers_tribute_body">无论多累多忙，妈妈总会走进厨房，确保每个人都吃得好。\n\n我们大多数人并不是靠量勺学会做饭的。我们是站在母亲身旁，一边尝一边听她说&quot;再加一点盐就好&quot;，这样学会的。\n\n我以自己母亲为念做了安纳普尔纳，愿她的食谱、小习惯和心意，即使离家在外也始终陪伴左右。</string>
+    <string name="about_mothers_tribute_body">无论多累多忙，妈妈总会走进厨房，确保每个人都吃得好。\n\n我们大多数人并不是靠量勺学会做饭的。我们是站在母亲身旁，一边尝一边听她说&quot;再加一点盐就好&quot;，这样学会的。\n\n我以自己母亲为念做了饭总裁，愿她的食谱、小习惯和心意，即使离家在外也始终陪伴左右。</string>
     <string name="about_license_title">开源与许可</string>
-    <string name="about_license_summary">安纳普尔纳是基于 MIT 许可发布的开源软件。\n版权所有 © 2026 Shashank Singh</string>
+    <string name="about_license_summary">饭总裁基于 Annapurna 开源项目，遵循 MIT 许可发布。\n版权所有 © 2026 Shashank Singh</string>
     <string name="about_action_view_license">MIT 许可</string>
     <string name="about_action_source_code">源代码</string>
     <string name="toast_open_link_failed">无法打开链接，未找到可处理该链接的应用。</string>
@@ -229,7 +229,7 @@
     <string name="toast_recipe_deleted">食谱已删除</string>
     <string name="toast_local_video_access_error">无法访问本地视频文件。</string>
     <string name="toast_local_video_load_error">加载本地视频文件失败</string>
-    <string name="share_footer">由安纳普尔纳分享</string>
+    <string name="share_footer">由饭总裁分享</string>
     <string name="share_recipe_chooser">分享食谱方式</string>
     <string name="unit_toggle_original">单位：原始</string>
     <string name="unit_toggle_metric">单位：公制（克/毫升）</string>
@@ -323,7 +323,7 @@
     <string name="action_view_grocery_list">查看购物清单</string>
     <string name="toast_no_meals_to_share">没有可分享的膳食安排</string>
     <string name="label_flexible_rest">灵活安排 / 休息</string>
-    <string name="share_meal_plan_footer">由安纳普尔纳安排</string>
+    <string name="share_meal_plan_footer">由饭总裁安排</string>
     <string name="share_meal_plan_chooser">分享每周膳食计划方式</string>
     <string name="dialog_share_meal_plan_title">分享膳食计划</string>
     <string name="option_share_selected_day">分享 %1$s 的计划</string>
@@ -399,8 +399,8 @@
     <string name="desc_play_video">播放食谱视频</string>
     <string name="desc_recipe_hero">食谱照片</string>
 
-    <string name="about_annapurna_title">安纳普尔纳女神</string>
-    <string name="about_annapurna_desc">应用以印度教食物与滋养女神安纳普尔纳命名。在梵语中，「Anna」意为食物，「Purna」意为圆满。这个名字寄托了一个朴素的心愿：愿每一个家和厨房都不再挨饿。</string>
+    <string name="about_annapurna_title">名字的由来</string>
+    <string name="about_annapurna_desc">「饭总裁」—— 一日三餐的当家人。愿它替你管好家里的每一顿饭：菜谱、膳食计划和购物清单，都安排得明明白白。</string>
 
     <!-- Launcher App Shortcuts -->
     <string name="shortcut_add_recipe_short">添加食谱</string>
@@ -434,10 +434,10 @@
     <string name="option_export_json">仅数据的轻量 JSON（.json）</string>
     <string name="action_check_for_updates">检查更新</string>
     <string name="toast_checking_for_updates">正在检查更新&#8230;</string>
-    <string name="toast_latest_version">安纳普尔纳已是最新版本（v%1$s）</string>
+    <string name="toast_latest_version">饭总裁已是最新版本（v%1$s）</string>
     <string name="toast_update_check_failed">无法检查更新，请检查网络连接后重试。</string>
     <string name="update_available_dialog_title">有可用更新</string>
-    <string name="update_available_dialog_msg">安纳普尔纳新版本（v%1$s）已发布。现在要下载最新更新吗？</string>
+    <string name="update_available_dialog_msg">饭总裁新版本（v%1$s）已发布。现在要下载最新更新吗？</string>
     <string name="action_download_update">下载更新</string>
     <string name="update_available_format">有新更新可用（%1$s）</string>
 
@@ -673,4 +673,21 @@
     <string name="settings_mimo_voice_hint">音色（如 mimo_default、冰糖、茉莉、Mia）</string>
     <string name="mimo_tts_error_not_configured">请先到设置中填写 MiMo API 密钥</string>
     <string name="mimo_tts_error_playback">MiMo TTS 播放失败</string>
+
+    <!-- 储藏室批量导入与食材图片 -->
+    <string name="pantry_import_button">批量导入</string>
+    <string name="pantry_import_title">批量导入食材</string>
+    <string name="pantry_import_desc">把 AI 整理好的食材数据粘贴到下面，可以一次导入多个食材。也可以先点「复制 AI 提示词」，发给常用的 AI，再把它返回的内容粘贴回来。</string>
+    <string name="pantry_import_copy_prompt">复制 AI 提示词</string>
+    <string name="pantry_import_prompt_copied">已复制提示词，发给 AI 即可</string>
+    <string name="pantry_import_hint">在这里粘贴 AI 返回的 JSON</string>
+    <string name="pantry_import_format_hint">格式：{\"items\":[{\"name\":\"鸡蛋\",\"quantity\":\"12 个\",\"expiryDate\":\"2027-01-20\"},{\"name\":\"生抽\"}]}。name 必填；quantity、expiryDate（YYYY-MM-DD）可选，不填数量默认为有库存。</string>
+    <string name="pantry_import_empty">请先粘贴 AI 返回的 JSON</string>
+    <string name="pantry_import_invalid">无法解析：%1$s</string>
+    <string name="pantry_import_nothing">没有找到有效的食材（每个条目至少需要 name）</string>
+    <string name="pantry_import_confirm">导入</string>
+    <string name="pantry_import_ai_prompt">请把下面我口述的食材整理成严格合法的 JSON，只输出这个 JSON，不要任何解释或多余文字。\n格式：{\"items\":[{\"name\":\"食材名称（必填）\",\"quantity\":\"数量（可选，如 2 斤、1 瓶）\",\"expiryDate\":\"过期日期（可选，格式 YYYY-MM-DD）\"}]}\n不确定数量就不写 quantity 字段。今天是 %1$s。\n我口述的食材如下：</string>
+    <string name="pantry_image_button">上传图片</string>
+    <string name="pantry_image_remove">移除图片</string>
+    <string name="pantry_image_pick_failed">图片保存失败</string>
 </resources>

@@ -729,7 +729,7 @@ public class BackupHelper {
 
         JSONObject root = new JSONObject();
         root.put("version", BACKUP_VERSION);
-        root.put("appName", "Annapurna");
+        root.put("appName", "饭总裁");
         root.put("recipes", recipesArray);
         root.put("mealPlans", mealPlansArray);
         root.put("groceryItems", groceryArray);

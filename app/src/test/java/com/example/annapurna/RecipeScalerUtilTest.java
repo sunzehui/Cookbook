@@ -177,7 +177,7 @@ public class RecipeScalerUtilTest {
         assertTrue(md.contains("- 480 ml Toor Dal"));
         assertTrue(md.contains("- 30 ml Ghee"));
         assertTrue(md.contains("## Mom's Secret Tip"));
-        assertTrue(md.contains("*Exported from Annapurna*"));
+        assertTrue(md.contains("*Exported from 饭总裁*"));
 
         String html = RecipeScalerUtil.formatRecipeHtml(recipe, 4, false);
         assertTrue(html.contains("<!DOCTYPE html>"));
@@ -185,7 +185,7 @@ public class RecipeScalerUtilTest {
         assertTrue(html.contains("Dadi &amp; Mom"));
         assertTrue(html.contains("<li>2 cup Toor Dal</li>"));
         assertTrue(html.contains("Use hing &lt;fresh&gt;."));
-        assertTrue(html.contains("Exported from Annapurna"));
+        assertTrue(html.contains("Exported from 饭总裁"));
     }
 
     @Test
@@ -194,7 +194,7 @@ public class RecipeScalerUtilTest {
                 RecipeScalerUtil.suggestSafeExportFilename("Grandma's Dal Tadka", "md"));
         assertEquals("Masala_Chai.html",
                 RecipeScalerUtil.suggestSafeExportFilename("Masala - Chai!!", ".html"));
-        assertEquals("Annapurna_Recipe.md",
+        assertEquals("饭总裁_Recipe.md",
                 RecipeScalerUtil.suggestSafeExportFilename("   ", "md"));
     }
 

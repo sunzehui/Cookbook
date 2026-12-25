@@ -5,6 +5,9 @@ package com.example.annapurna;
 
 import android.Manifest;
 import android.app.DatePickerDialog;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
 import android.content.pm.PackageManager;
 import android.graphics.Paint;
 import android.net.Uri;
@@ -18,6 +21,7 @@ import android.view.ViewGroup;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.PopupMenu;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -26,6 +30,7 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 import androidx.fragment.app.Fragment;
@@ -34,12 +39,15 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
+import com.example.annapurna.databinding.DialogPantryImportBinding;
 import com.example.annapurna.databinding.DialogPantryItemBinding;
 import com.example.annapurna.databinding.FragmentPantryBinding;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.io.File;
 import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -80,8 +88,12 @@ public class PantryFragment extends Fragment {
     private List<PantryItemEntity> allPantryItems = new ArrayList<>();
     private int currentFilter = FILTER_ALL;
     private boolean askedNotificationPermissionThisSession = false;
+    private static final String DIR_PANTRY_IMAGES = "pantry_images";
+
     private DialogPantryItemBinding createDialogBinding;
     private File pendingPhotoFile;
+    private DialogPantryItemBinding pickerDialogBinding;
+    private String[] pickerDialogImageUri;
 
     private final ActivityResultLauncher<String> notificationPermissionLauncher =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), isGranted -> {
@@ -98,6 +110,30 @@ public class PantryFragment extends Fragment {
                 } else if (createDialogBinding != null) {
                     createDialogBinding.pbPantryPhoto.setVisibility(View.GONE);
                 }
+            });
+
+    /** Lets the user pick a photo for the pantry item being created/edited. */
+    private final ActivityResultLauncher<String> pantryImagePickerLauncher =
+            registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> {
+                DialogPantryItemBinding dialog = pickerDialogBinding;
+                String[] holder = pickerDialogImageUri;
+                if (uri == null || dialog == null || holder == null || !isAdded()) return;
+                final Context appContext = requireContext().getApplicationContext();
+                diskExecutor.execute(() -> {
+                    String copied = LocalMediaStorageHelper.copyUriToPrivateMediaFile(
+                            appContext, uri, DIR_PANTRY_IMAGES, "pantry_img_", ".jpg",
+                            LocalMediaStorageHelper.MAX_LOCAL_PHOTO_COPY_BYTES);
+                    requireActivity().runOnUiThread(() -> {
+                        if (isActivityUnavailable() || pickerDialogBinding != dialog) return;
+                        if (copied == null) {
+                            Toast.makeText(requireContext(), R.string.pantry_image_pick_failed,
+                                    Toast.LENGTH_SHORT).show();
+                            return;
+                        }
+                        holder[0] = copied;
+                        updatePantryImagePreview(dialog, copied);
+                    });
+                });
             });
 
     private boolean isActivityUnavailable() {
@@ -120,6 +156,7 @@ public class PantryFragment extends Fragment {
         }
 
         binding.btnPantryClearSearch.setOnClickListener(v -> binding.etPantrySearch.setText(""));
+        binding.btnPantryImport.setOnClickListener(v -> showPantryImportDialog());
         binding.etPantrySearch.addTextChangedListener(new android.text.TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
@@ -288,7 +325,11 @@ public class PantryFragment extends Fragment {
     }
 
     private void deletePantryItem(PantryItemEntity item) {
-        diskExecutor.execute(() -> db.pantryDao().deletePantryItem(item));
+        final Context appContext = requireContext().getApplicationContext();
+        diskExecutor.execute(() -> {
+            db.pantryDao().deletePantryItem(item);
+            deleteOwnedPantryImage(appContext, item.getImageUri());
+        });
         if (item.getExpiryDateMillis() != null) onPantryExpiryChanged();
         Toast.makeText(requireContext(), R.string.toast_pantry_item_deleted, Toast.LENGTH_SHORT).show();
     }
@@ -345,12 +386,33 @@ public class PantryFragment extends Fragment {
 
         dialog.btnPantryPhoto.setOnClickListener(v -> launchPantryCamera(dialog));
 
+        String initialImage = editing ? item.getImageUri() : null;
+        final String[] pickedImageUri = {initialImage};
+        final boolean[] imageSaved = {false};
+        pickerDialogBinding = dialog;
+        pickerDialogImageUri = pickedImageUri;
+        updatePantryImagePreview(dialog, initialImage);
+        dialog.btnPantryPickImage.setOnClickListener(v -> {
+            pickerDialogBinding = dialog;
+            pickerDialogImageUri = pickedImageUri;
+            try {
+                pantryImagePickerLauncher.launch("image/*");
+            } catch (Exception e) {
+                Toast.makeText(requireContext(), R.string.pantry_image_pick_failed,
+                        Toast.LENGTH_SHORT).show();
+            }
+        });
+        dialog.btnPantryClearImage.setOnClickListener(v -> {
+            pickedImageUri[0] = null;
+            updatePantryImagePreview(dialog, null);
+        });
+
         new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(editing ? R.string.pantry_edit_title : R.string.pantry_add_title)
                 .setView(dialog.getRoot())
                 .setPositiveButton(R.string.action_save, (d, which) -> {
                     List<PantryItemEntity> candidates = collectPantryCandidates(dialog, item,
-                            selectedExpiry[0]);
+                            selectedExpiry[0], pickedImageUri[0]);
                     if (candidates.isEmpty()) {
                         Toast.makeText(requireContext(), R.string.toast_pantry_name_required,
                                 Toast.LENGTH_SHORT).show();
@@ -358,13 +420,125 @@ public class PantryFragment extends Fragment {
                     }
                     savePantryCandidates(candidates, editing ? item.getId() : -1,
                             selectedExpiry[0] != null);
+                    imageSaved[0] = true;
+                    if (editing && initialImage != null
+                            && (pickedImageUri[0] == null || !initialImage.equals(pickedImageUri[0]))) {
+                        deleteOwnedPantryImage(requireContext().getApplicationContext(), initialImage);
+                    }
                     if (!editing) createDialogBinding = null;
                 })
                 .setNegativeButton(R.string.action_cancel, null)
                 .setOnDismissListener(d -> {
                     if (createDialogBinding == dialog) createDialogBinding = null;
+                    if (pickerDialogBinding == dialog) {
+                        pickerDialogBinding = null;
+                        pickerDialogImageUri = null;
+                    }
+                    Context ctx = getContext();
+                    if (!imageSaved[0] && ctx != null && pickedImageUri[0] != null
+                            && !pickedImageUri[0].equals(initialImage)) {
+                        deleteOwnedPantryImage(ctx.getApplicationContext(), pickedImageUri[0]);
+                    }
                 })
                 .show();
+    }
+
+    private void updatePantryImagePreview(DialogPantryItemBinding dialog, @Nullable String imageUri) {
+        ImageView preview = dialog.ivPantryItemImage;
+        int pad = Math.round(12 * getResources().getDisplayMetrics().density);
+        if (imageUri == null || imageUri.trim().isEmpty()) {
+            Glide.with(this).clear(preview);
+            preview.setPadding(pad, pad, pad, pad);
+            preview.setImageTintList(android.content.res.ColorStateList.valueOf(
+                    ThemeHelper.resolveColorAttr(requireContext(), R.attr.kitchenTextSecondary)));
+            preview.setImageResource(R.drawable.ic_pantry);
+            preview.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+            dialog.btnPantryClearImage.setVisibility(View.GONE);
+        } else {
+            preview.setPadding(0, 0, 0, 0);
+            preview.setImageTintList(null);
+            preview.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            Glide.with(this).load(imageUri.trim()).centerCrop().into(preview);
+            dialog.btnPantryClearImage.setVisibility(View.VISIBLE);
+        }
+    }
+
+    /** Deletes a pantry image only when it lives inside the app's pantry_images folder. */
+    private static void deleteOwnedPantryImage(Context appContext, @Nullable String uriString) {
+        if (appContext == null || uriString == null || uriString.trim().isEmpty()) return;
+        try {
+            String path = uriString.trim();
+            if (path.startsWith("file://")) {
+                Uri parsed = Uri.parse(path);
+                path = parsed.getPath() != null ? parsed.getPath()
+                        : path.substring("file://".length());
+            } else if (path.contains("://")) {
+                return;
+            }
+            File dir = new File(appContext.getFilesDir(), DIR_PANTRY_IMAGES);
+            File file = new File(path);
+            String dirPath = dir.getCanonicalPath() + File.separator;
+            if (file.getCanonicalPath().startsWith(dirPath)) {
+                //noinspection ResultOfMethodCallIgnored
+                file.delete();
+            }
+        } catch (Exception ignored) {
+        }
+    }
+
+    private void showPantryImportDialog() {
+        DialogPantryImportBinding dialog = DialogPantryImportBinding.inflate(getLayoutInflater());
+        dialog.btnPantryImportCopyPrompt.setOnClickListener(v -> {
+            String today = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
+            String prompt = getString(R.string.pantry_import_ai_prompt, today);
+            ClipboardManager clipboard = (ClipboardManager) requireContext()
+                    .getSystemService(Context.CLIPBOARD_SERVICE);
+            if (clipboard != null) {
+                clipboard.setPrimaryClip(ClipData.newPlainText(
+                        getString(R.string.pantry_import_title), prompt));
+                Toast.makeText(requireContext(), R.string.pantry_import_prompt_copied,
+                        Toast.LENGTH_SHORT).show();
+            }
+        });
+        AlertDialog alertDialog = new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.pantry_import_title)
+                .setView(dialog.getRoot())
+                .setPositiveButton(R.string.pantry_import_confirm, null)
+                .setNegativeButton(R.string.action_cancel, null)
+                .create();
+        alertDialog.setOnShowListener(d -> alertDialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                .setOnClickListener(v -> {
+                    String raw = dialog.etPantryImportJson.getText() != null
+                            ? dialog.etPantryImportJson.getText().toString() : "";
+                    if (raw.trim().isEmpty()) {
+                        Toast.makeText(requireContext(), R.string.pantry_import_empty,
+                                Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    try {
+                        PantryImportParser.Result result = PantryImportParser.parse(raw);
+                        if (result.items.isEmpty()) {
+                            Toast.makeText(requireContext(), R.string.pantry_import_nothing,
+                                    Toast.LENGTH_SHORT).show();
+                            return;
+                        }
+                        alertDialog.dismiss();
+                        boolean hasExpiry = false;
+                        for (PantryItemEntity candidate : result.items) {
+                            if (candidate.getExpiryDateMillis() != null) {
+                                hasExpiry = true;
+                                break;
+                            }
+                        }
+                        savePantryCandidates(result.items, -1, hasExpiry);
+                    } catch (Exception e) {
+                        String message = e.getMessage() != null ? e.getMessage() : "";
+                        Toast.makeText(requireContext(),
+                                getString(R.string.pantry_import_invalid, message),
+                                Toast.LENGTH_LONG).show();
+                    }
+                }));
+        alertDialog.show();
     }
 
     private void launchPantryCamera(DialogPantryItemBinding dialog) {
@@ -440,7 +614,8 @@ public class PantryFragment extends Fragment {
 
     private List<PantryItemEntity> collectPantryCandidates(DialogPantryItemBinding dialog,
                                                            @Nullable PantryItemEntity editingItem,
-                                                           Long expiryMillis) {
+                                                           Long expiryMillis,
+                                                           @Nullable String imageUri) {
         List<PantryItemEntity> candidates = new ArrayList<>();
         String name = dialog.etPantryName.getText() != null
                 ? dialog.etPantryName.getText().toString().trim() : "";
@@ -452,6 +627,7 @@ public class PantryFragment extends Fragment {
                 editingItem.setQuantity(quantity.isEmpty()
                         ? GroceryGroupingHelper.PANTRY_IN_STOCK : quantity);
                 editingItem.setExpiryDateMillis(expiryMillis);
+                editingItem.setImageUri(imageUri);
                 candidates.add(editingItem);
             }
             return candidates;
@@ -462,6 +638,7 @@ public class PantryFragment extends Fragment {
             manual.setQuantity(quantity.isEmpty()
                     ? GroceryGroupingHelper.PANTRY_IN_STOCK : quantity);
             manual.setExpiryDateMillis(expiryMillis);
+            manual.setImageUri(imageUri);
             candidates.add(manual);
         }
         for (int i = 0; i < dialog.layoutPantryRecognized.getChildCount(); i++) {
@@ -508,7 +685,9 @@ public class PantryFragment extends Fragment {
                 if (!isActivityUnavailable()) {
                     String message = editingId > 0
                             ? getString(R.string.toast_pantry_item_saved)
-                            : getString(R.string.toast_pantry_items_added, toInsert.size());
+                            : (toInsert.isEmpty()
+                                    ? getString(R.string.toast_pantry_already_exists)
+                                    : getString(R.string.toast_pantry_items_added, toInsert.size()));
                     Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
                 }
             });
@@ -570,7 +749,9 @@ public class PantryFragment extends Fragment {
                                 && java.util.Objects.equals(oldItem.getName(), newItem.getName())
                                 && java.util.Objects.equals(oldItem.getQuantity(), newItem.getQuantity())
                                 && java.util.Objects.equals(oldItem.getExpiryDateMillis(),
-                                        newItem.getExpiryDateMillis());
+                                        newItem.getExpiryDateMillis())
+                                && java.util.Objects.equals(oldItem.getImageUri(),
+                                        newItem.getImageUri());
                     }
                 };
 
@@ -597,6 +778,7 @@ public class PantryFragment extends Fragment {
 
         static class ViewHolder extends RecyclerView.ViewHolder {
             final CheckBox cbAvailable;
+            final ImageView ivImage;
             final TextView tvName;
             final TextView tvBadge;
             final TextView tvQuantity;
@@ -606,6 +788,7 @@ public class PantryFragment extends Fragment {
             ViewHolder(@NonNull View itemView) {
                 super(itemView);
                 cbAvailable = itemView.findViewById(R.id.cbPantryAvailable);
+                ivImage = itemView.findViewById(R.id.ivPantryItemImage);
                 tvName = itemView.findViewById(R.id.tvPantryItemName);
                 tvBadge = itemView.findViewById(R.id.tvPantryItemBadge);
                 tvQuantity = itemView.findViewById(R.id.tvPantryItemQuantity);
@@ -619,6 +802,23 @@ public class PantryFragment extends Fragment {
                 cbAvailable.setContentDescription(item.getName());
                 cbAvailable.setOnCheckedChangeListener((button, checked) ->
                         listener.onAvailabilityChanged(item, checked));
+
+                String imageUri = item.getImageUri() == null ? "" : item.getImageUri().trim();
+                if (imageUri.isEmpty()) {
+                    Glide.with(itemView).clear(ivImage);
+                    int pad = Math.round(10 * itemView.getResources().getDisplayMetrics().density);
+                    ivImage.setPadding(pad, pad, pad, pad);
+                    ivImage.setImageTintList(android.content.res.ColorStateList.valueOf(
+                            ThemeHelper.resolveColorAttr(itemView.getContext(),
+                                    R.attr.kitchenTextSecondary)));
+                    ivImage.setImageResource(R.drawable.ic_pantry);
+                    ivImage.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+                } else {
+                    ivImage.setPadding(0, 0, 0, 0);
+                    ivImage.setImageTintList(null);
+                    ivImage.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                    Glide.with(itemView).load(imageUri).centerCrop().into(ivImage);
+                }
 
                 String name = item.getName() == null ? "" : item.getName();
                 tvName.setText(name);

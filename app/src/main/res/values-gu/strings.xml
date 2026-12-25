@@ -2,20 +2,20 @@
 <resources>
 
     <!-- App Information -->
-    <string name="app_name">અન્નપૂર્ણા</string>
+    <string name="app_name">饭总裁</string>
     <string name="app_tagline">ઘરના સ્વાદની પોતાની ચોપડી.</string>
     <string name="version_label">संस्करण %1$s</string>
 
     <!-- Splash & About Screen -->
     <string name="creator_credit">शशांक सिंह द्वारा निर्मित · GitHub पर देखें</string>
-    <string name="title_about">अन्नपूर्णा के बारे में</string>
+    <string name="title_about">饭总裁 के बारे में</string>
     <string name="about_developer_title">इस ऐप के पीछे</string>
     <string name="about_developer_name">शशांक सिंह</string>
-    <string name="about_developer_bio">मैंने अन्नपूर्णा इसलिए बनाया क्योंकि परिवार की रेसिपीज़ पुराने चैट संदेशों में गुम होने से बेहतर जगह की हकदार हैं। मैं एक ऐसी जगह चाहता था जहाँ बचपन के स्वाद, सप्ताह भर की प्लानिंग और मम्मी के छोटे रसोई नुस्खे साथ रह सकें।\n\nइस ऐप का ज़्यादातर हिस्सा चाय और देर रात की कोडिंग में बना, साथ में घर फ़ोन करके यह पूछने के बीच कि दाल में एक सीटी लगानी है या तीन।</string>
+    <string name="about_developer_bio">मैंने 饭总裁 इसलिए बनाया क्योंकि परिवार की रेसिपीज़ पुराने चैट संदेशों में गुम होने से बेहतर जगह की हकदार हैं। मैं एक ऐसी जगह चाहता था जहाँ बचपन के स्वाद, सप्ताह भर की प्लानिंग और मम्मी के छोटे रसोई नुस्खे साथ रह सकें।\n\nइस ऐप का ज़्यादातर हिस्सा चाय और देर रात की कोडिंग में बना, साथ में घर फ़ोन करके यह पूछने के बीच कि दाल में एक सीटी लगानी है या तीन।</string>
     <string name="about_mothers_tribute_title">उन माताओं के लिए जिन्होंने हमें खाना बनाना सिखाया</string>
-    <string name="about_mothers_tribute_body">चाहे दिन कितना भी थका देने वाला क्यों न हो, माँ फिर भी रसोई में जाकर सबके लिए अच्छा खाना बनाती हैं।\n\nहममें से ज़्यादातर लोगों ने मापने वाले चम्मच से खाना बनाना नहीं सीखा। हमने माँ के पास खड़े होकर, चखते हुए और &quot;थोड़ा सा नमक और डाल दो&quot; सुनकर सीखा है।\n\nमैंने अन्नपूर्णा अपनी माँ को ध्यान में रखकर बनाया है, ताकि घर से दूर रहने पर भी उनकी रेसिपीज़, उनकी छोटी आदतें और उनका स्नेह पास रहें।</string>
+    <string name="about_mothers_tribute_body">चाहे दिन कितना भी थका देने वाला क्यों न हो, माँ फिर भी रसोई में जाकर सबके लिए अच्छा खाना बनाती हैं।\n\nहममें से ज़्यादातर लोगों ने मापने वाले चम्मच से खाना बनाना नहीं सीखा। हमने माँ के पास खड़े होकर, चखते हुए और &quot;थोड़ा सा नमक और डाल दो&quot; सुनकर सीखा है।\n\nमैंने 饭总裁 अपनी माँ को ध्यान में रखकर बनाया है, ताकि घर से दूर रहने पर भी उनकी रेसिपीज़, उनकी छोटी आदतें और उनका स्नेह पास रहें।</string>
     <string name="about_license_title">ओपन सोर्स और लाइसेंस</string>
-    <string name="about_license_summary">अन्नपूर्णा MIT लाइसेंस के अंतर्गत जारी एक ओपन-सोर्स सॉफ़्टवेयर है।\nCopyright © 2026 Shashank Singh</string>
+    <string name="about_license_summary">饭总裁 MIT लाइसेंस के अंतर्गत जारी एक ओपन-सोर्स सॉफ़्टवेयर है।\nCopyright © 2026 Shashank Singh</string>
     <string name="about_action_view_license">MIT लाइसेंस</string>
     <string name="about_action_source_code">सोर्स कोड</string>
     <string name="toast_open_link_failed">लिंक नहीं खुल सका। इसे खोलने के लिए कोई ऐप नहीं मिला।</string>
@@ -232,7 +232,7 @@
     <string name="toast_recipe_deleted">व्यंजन हटा दिया गया</string>
     <string name="toast_local_video_access_error">लोकल वीडियो फ़ाइल तक पहुँच नहीं हो सकी।</string>
     <string name="toast_local_video_load_error">लोकल वीडियो फ़ाइल लोड नहीं हो सकी</string>
-    <string name="share_footer">अन्नपूर्णा ऐप के माध्यम से साझा किया गया</string>
+    <string name="share_footer">饭总裁 ऐप के माध्यम से साझा किया गया</string>
     <string name="share_recipe_chooser">व्यंजन साझा करें</string>
     <string name="unit_toggle_original">इकाई: मूल</string>
     <string name="unit_toggle_metric">इकाई: मीट्रिक (g/ml)</string>
@@ -329,7 +329,7 @@
     <string name="action_view_grocery_list">किराना सूची देखें</string>
     <string name="toast_no_meals_to_share">साझा करने के लिए कोई भोजन योजना नहीं है</string>
     <string name="label_flexible_rest">लचीला / विश्राम</string>
-    <string name="share_meal_plan_footer">अन्नपूर्णा ऐप के साथ नियोजित</string>
+    <string name="share_meal_plan_footer">饭总裁 ऐप के साथ नियोजित</string>
     <string name="share_meal_plan_chooser">साप्ताहिक भोजन योजना साझा करें</string>
     <string name="dialog_share_meal_plan_title">भोजन योजना साझा करें</string>
     <string name="option_share_selected_day">%1$s की योजना साझा करें</string>
@@ -408,8 +408,8 @@
     <string name="desc_play_video">व्यंजन वीडियो चलाएं</string>
     <string name="desc_recipe_hero">व्यंजन की तस्वीर</string>
 
-    <string name="about_annapurna_title">माता अन्नपूर्णा</string>
-    <string name="about_annapurna_desc">यह नाम भोजन और पोषण की हिंदू देवी माता अन्नपूर्णा के नाम पर रखा गया है। संस्कृत में \'अन्न\' का अर्थ भोजन और \'पूर्णा\' का अर्थ पूर्ण होता है। इसका भाव यही है कि कोई भी घर या रसोई कभी भूखी न रहे।</string>
+    <string name="about_annapurna_title">माता 饭总裁</string>
+    <string name="about_annapurna_desc">यह नाम भोजन और पोषण की हिंदू देवी माता 饭总裁 के नाम पर रखा गया है। संस्कृत में \'अन्न\' का अर्थ भोजन और \'पूर्णा\' का अर्थ पूर्ण होता है। इसका भाव यही है कि कोई भी घर या रसोई कभी भूखी न रहे।</string>
 
     <!-- Launcher App Shortcuts -->
     <string name="shortcut_add_recipe_short">नया व्यंजन</string>
@@ -599,10 +599,10 @@
 
     <string name="action_check_for_updates">अपडेट की जांच करें</string>
     <string name="toast_checking_for_updates">अपडेट की जांच हो रही है…</string>
-    <string name="toast_latest_version">अन्नपूर्णा नवीनतम संस्करण (%1$s) पर है</string>
+    <string name="toast_latest_version">饭总裁 नवीनतम संस्करण (%1$s) पर है</string>
     <string name="toast_update_check_failed">अपडेट की जांच नहीं हो सकी। कृपया अपना कनेक्शन जांचकर फिर प्रयास करें।</string>
     <string name="update_available_dialog_title">नया अपडेट उपलब्ध है</string>
-    <string name="update_available_dialog_msg">अन्नपूर्णा का नया संस्करण (%1$s) GitHub पर उपलब्ध है।</string>
+    <string name="update_available_dialog_msg">饭总裁 का नया संस्करण (%1$s) GitHub पर उपलब्ध है।</string>
     <string name="action_download_update">डाउनलोड करें</string>
     <string name="update_available_format">नया अपडेट उपलब्ध है (%1$s)</string>
 

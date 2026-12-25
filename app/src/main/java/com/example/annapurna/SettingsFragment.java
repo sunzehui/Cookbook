@@ -553,12 +553,12 @@ public class SettingsFragment extends Fragment {
                 .setItems(options, (dialog, which) -> {
                     if (which == 0) {
                         pendingZipIncludeVideos = false;
-                        createZipLauncher.launch("Annapurna_Backup.zip");
+                        createZipLauncher.launch("饭总裁_Backup.zip");
                     } else if (which == 1) {
                         pendingZipIncludeVideos = true;
-                        createZipLauncher.launch("Annapurna_Backup_With_Videos.zip");
+                        createZipLauncher.launch("饭总裁_Backup_With_Videos.zip");
                     } else {
-                        createJsonLauncher.launch("Annapurna_Backup.json");
+                        createJsonLauncher.launch("饭总裁_Backup.json");
                     }
                 })
                 .setNegativeButton(R.string.action_cancel, null)

@@ -18,6 +18,8 @@ public class PantryItemEntity {
     private boolean isAvailable;
     /** Expiry date as epoch millis at local start of day, or null when unset. */
     private Long expiryDateMillis;
+    /** Optional image for the item: a file:// Uri copied into app-private storage, or null. */
+    private String imageUri;
 
     public PantryItemEntity() {
         this.isAvailable = true;
@@ -74,5 +76,13 @@ public class PantryItemEntity {
 
     public void setExpiryDateMillis(Long expiryDateMillis) {
         this.expiryDateMillis = expiryDateMillis;
+    }
+
+    public String getImageUri() {
+        return imageUri;
+    }
+
+    public void setImageUri(String imageUri) {
+        this.imageUri = imageUri;
     }
 }

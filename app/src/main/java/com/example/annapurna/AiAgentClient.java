@@ -200,7 +200,7 @@ public final class AiAgentClient {
     }
 
     private static String systemPrompt(Context context) {
-        return "You are the recipe assistant for Annapurna, an offline-first cookbook app. "
+        return "You are the recipe assistant for 饭总裁, an offline-first cookbook app. "
                 + "Turn the user's recipe description into complete, culturally appropriate recipe data. "
                 + "Use the available tools in order: call get_recipe_format first, then generate_recipe "
                 + "with all required fields, then import_recipe with the generated recipes array. "
