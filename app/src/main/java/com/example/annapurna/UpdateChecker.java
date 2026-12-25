@@ -19,6 +19,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Checks the GitHub Releases API for a newer version.
@@ -35,7 +37,7 @@ public final class UpdateChecker {
     private static final String TAG = "UpdateChecker";
 
     private static final String GITHUB_RELEASES_API =
-            "https://api.github.com/repos/ShashankS1011/Annapurna/releases/latest";
+            "https://api.github.com/repos/sunzehui/Cookbook/releases/latest";
     private static final String PREF_LAST_CHECK_MS = "last_update_check_ms";
     private static final String PREF_LAST_VERSION = "last_update_check_version";
     private static final String PREF_LAST_DOWNLOAD_URL = "last_update_check_download_url";
@@ -122,7 +124,7 @@ public final class UpdateChecker {
             if (rawTag.isEmpty()) {
                 throw new IOException("Release response had no tag_name");
             }
-            String cleanTag = rawTag.startsWith("v") ? rawTag.substring(1) : rawTag;
+            String cleanTag = extractVersionNumber(rawTag);
 
             String htmlUrl = json.optString("html_url", defaultUrl);
             String downloadUrl = isAllowedUrl(htmlUrl) ? htmlUrl : defaultUrl;
@@ -167,7 +169,7 @@ public final class UpdateChecker {
         try {
             conn.setConnectTimeout(5000);
             conn.setReadTimeout(5000);
-            conn.setRequestProperty("User-Agent", "Annapurna-Android-App");
+            conn.setRequestProperty("User-Agent", "FanZongcai-Android-App");
             conn.setRequestProperty("Accept", "application/vnd.github+json");
 
             int status = conn.getResponseCode();
@@ -221,6 +223,7 @@ public final class UpdateChecker {
             return null;
         }
         String firstApkUrl = null;
+        String arm64Url = null;
         for (int i = 0; i < assets.length(); i++) {
             JSONObject asset = assets.optJSONObject(i);
             if (asset == null) {
@@ -228,17 +231,36 @@ public final class UpdateChecker {
             }
             String name = asset.optString("name", "");
             String url = asset.optString("browser_download_url", "");
-            if (!name.toLowerCase(Locale.US).endsWith(".apk") || !isAllowedUrl(url)) {
+            String lower = name.toLowerCase(Locale.US);
+            if (!lower.endsWith(".apk") || !isAllowedUrl(url)) {
                 continue;
             }
-            if (isUniversalApkName(name)) {
+            if (lower.contains("debug")) {
+                continue;
+            }
+            if (lower.contains("universal")) {
                 return url;
+            }
+            if (arm64Url == null && lower.contains("arm64-v8a")) {
+                arm64Url = url;
             }
             if (firstApkUrl == null) {
                 firstApkUrl = url;
             }
         }
-        return firstApkUrl;
+        return arm64Url != null ? arm64Url : firstApkUrl;
+    }
+
+    /** Extracts the first dotted numeric version, e.g. "fanzongcai-v2.15.0" -> "2.15.0". */
+    static String extractVersionNumber(String tag) {
+        if (tag == null) {
+            return "";
+        }
+        Matcher matcher = Pattern.compile("(\\d+(?:\\.\\d+)+)").matcher(tag);
+        if (matcher.find()) {
+            return matcher.group(1);
+        }
+        return tag.startsWith("v") ? tag.substring(1) : tag;
     }
 
     static boolean isUniversalApkName(String name) {

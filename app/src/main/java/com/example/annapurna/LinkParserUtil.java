@@ -31,7 +31,9 @@ public class LinkParserUtil {
     private static final Pattern BARE_SOCIAL_URL_PATTERN = Pattern.compile(
             "(?<![A-Za-z0-9._/-])((?:www\\.|m\\.|music\\.|vm\\.|vt\\.|mobile\\.)?"
                     + "(?:youtube\\.com|youtu\\.be|instagram\\.com|tiktok\\.com|facebook\\.com|fb\\.watch"
-                    + "|x\\.com|twitter\\.com|t\\.co|pinterest\\.[a-z.]+|pin\\.it)"
+                    + "|x\\.com|twitter\\.com|t\\.co|pinterest\\.[a-z.]+|pin\\.it"
+                    + "|xiaohongshu\\.com|xhslink\\.com|douyin\\.com|iesdouyin\\.com|bilibili\\.com|b23\\.tv"
+                    + "|xiachufang\\.com|meishij\\.net|douguo\\.com|weibo\\.com|weibo\\.cn)"
                     + "(?![A-Za-z0-9-]|\\.[A-Za-z0-9])(?:/\\S*)?)",
             Pattern.CASE_INSENSITIVE
     );

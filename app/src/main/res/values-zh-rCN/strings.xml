@@ -10,10 +10,10 @@
     <string name="creator_credit">由 Shashank Singh 制作 · 在 GitHub 查看</string>
     <string name="title_about">关于饭总裁</string>
     <string name="about_developer_title">关于开发者</string>
-    <string name="about_developer_name">Shashank Singh</string>
-    <string name="about_developer_bio">我创建饭总裁，是因为家族食谱不该湮没在陈旧的聊天记录里。我想有一个地方，能收起从小吃到大的菜、每周的膳食计划，还有妈妈做菜时的小贴士。\n\n这个应用的大部分功能，是在喝着印度茶、熬着夜时一点点做出来的，中间还夹着几通打回家的电话，只为确认扁豆汤到底该响一次汽笛还是三次。</string>
-    <string name="about_mothers_tribute_title">献给教会我们做饭的母亲</string>
-    <string name="about_mothers_tribute_body">无论多累多忙，妈妈总会走进厨房，确保每个人都吃得好。\n\n我们大多数人并不是靠量勺学会做饭的。我们是站在母亲身旁，一边尝一边听她说&quot;再加一点盐就好&quot;，这样学会的。\n\n我以自己母亲为念做了饭总裁，愿她的食谱、小习惯和心意，即使离家在外也始终陪伴左右。</string>
+    <string name="about_developer_name">sunzehui</string>
+    <string name="about_developer_bio">饭总裁是一个离线优先的私人菜谱本：把家里的拿手菜、每周的伙食和厨房里的存货都收进一个地方，安安静静地为你服务。\n\n这个版本基于开源项目 Annapurna 改写，加入了简体中文界面、AI 菜谱助手、食材库和更贴合中餐习惯的细节，并持续在 GitHub 上更新。</string>
+    <string name="about_mothers_tribute_title">献给教会我们做饭的家人</string>
+    <string name="about_mothers_tribute_body">无论多累多忙，家里总有人走进厨房，确保每个人都吃得好。\n\n我们大多数人并不是靠量勺学会做饭的。我们是站在灶台旁，一边尝一边听那句&quot;再加一点盐就好&quot;，这样学会的。\n\n愿这些食谱、小习惯和心意，即使离家在外也始终陪伴左右。</string>
     <string name="about_license_title">开源与许可</string>
     <string name="about_license_summary">饭总裁基于 Annapurna 开源项目，遵循 MIT 许可发布。\n版权所有 © 2026 Shashank Singh</string>
     <string name="about_action_view_license">MIT 许可</string>
@@ -252,8 +252,8 @@
     </plurals>
     <string name="hint_add_grocery_item">添加自定义条目（如：牛奶、鸡蛋）</string>
     <string name="action_add">添加</string>
-    <string name="action_manage_pantry">管理储藏室</string>
-    <string name="action_check_pantry">核对储藏室</string>
+    <string name="action_manage_pantry">管理食材库</string>
+    <string name="action_check_pantry">核对食材库</string>
     <string name="action_clear_all">全部清除</string>
     <string name="action_remove">移除</string>
     <string name="empty_grocery_title">你的购物清单是空的。</string>
@@ -267,16 +267,16 @@
     <string name="dialog_clear_grocery_title">清空购物清单</string>
     <string name="dialog_clear_grocery_message">确定要删除购物清单中的所有条目吗？</string>
     <string name="toast_shopping_list_cleared">购物清单已清空</string>
-    <string name="toast_no_pantry_items">储藏室中还没有食材。点按「储藏室」标签页右上角的 + 添加常备食材。</string>
+    <string name="toast_no_pantry_items">食材库中还没有食材。点按「食材库」标签页右上角的 + 添加常备食材。</string>
     <plurals name="toast_matched_pantry_plurals">
-        <item quantity="other">已匹配储藏室中的 %1$d 项食材！</item>
+        <item quantity="other">已匹配食材库中的 %1$d 项食材！</item>
     </plurals>
     <string name="dialog_manage_pantry_title">管理常备食材</string>
     <string name="hint_pantry_item">常备食材（如：姜黄、盐、大米）</string>
-    <string name="pantry_dialog_hint">点按「核对储藏室」时，储藏室中已有的条目会自动勾选。</string>
+    <string name="pantry_dialog_hint">点按「核对食材库」时，食材库中已有的条目会自动勾选。</string>
     <string name="pantry_empty_hint">尚未保存任何常备食材。</string>
     <string name="bullet_item_format">• %1$s</string>
-    <string name="toast_pantry_already_exists">该条目已在储藏室中</string>
+    <string name="toast_pantry_already_exists">该条目已在食材库中</string>
     <string name="toast_no_unpurchased_grocery">没有未购买的条目可分享</string>
     <string name="share_grocery_chooser">分享购物清单方式</string>
     <string name="desc_sort_grocery">排序购物清单</string>
@@ -451,7 +451,7 @@
     <string name="action_start_step_timer">启动 %1$d 分钟计时器</string>
     <string name="dialog_select_grocery_ingredients_title">选择要添加的食材</string>
     <string name="action_add_selected">添加所选</string>
-    <string name="label_ingredient_in_pantry_format">%1$s（储藏室已有）</string>
+    <string name="label_ingredient_in_pantry_format">%1$s（食材库已有）</string>
     <string name="label_ingredient_on_grocery_format">%1$s（已在清单中）</string>
     <string name="toast_no_ingredients_selected">未选中任何食材。</string>
     <string name="action_copy_day">复制这一天</string>
@@ -521,7 +521,7 @@
     <string name="announce_grocery_not_purchased">%1$s 已标记为未购买</string>
     <string name="desc_grocery_progress">采购进度：%1$s</string>
     <string name="desc_add_grocery_item">添加购物条目</string>
-    <string name="desc_remove_pantry_item">从储藏室移除 %1$s</string>
+    <string name="desc_remove_pantry_item">从食材库移除 %1$s</string>
     <string name="announce_cooking_mode_closed">已退出烹饪模式</string>
     <string name="desc_cooking_step">%1$s。%2$s</string>
     <string name="desc_share_recipe">分享 %1$s</string>
@@ -534,13 +534,13 @@
     <!-- Pantry expiry notifications -->
     <string name="settings_pantry_expiry_header">食材保质期</string>
     <string name="settings_pantry_expiry_label">过期提醒</string>
-    <string name="settings_pantry_expiry_summary">当常备食材在 3 天内过期时，每天提醒一次。可在「储藏室」标签页中为每项食材设置过期日期。</string>
+    <string name="settings_pantry_expiry_summary">当常备食材在 3 天内过期时，每天提醒一次。可在「食材库」标签页中为每项食材设置过期日期。</string>
     <string name="notification_channel_pantry_expiry_name">食材过期提醒</string>
     <string name="notification_channel_pantry_expiry_desc">在常备食材即将过期时提醒你</string>
     <plurals name="pantry_expiry_notification_title_plurals">
         <item quantity="other">%1$d 项食材即将过期</item>
     </plurals>
-    <string name="pantry_expiry_notification_body">%1$s —— 请检查你的储藏室</string>
+    <string name="pantry_expiry_notification_body">%1$s —— 请检查你的食材库</string>
     <string name="pantry_expiry_dialog_hint">选填：设置过期日期后，系统会在食材过期前提醒你。</string>
     <string name="pantry_expiry_date_optional">过期日期（选填）</string>
     <string name="pantry_expiry_set_date">设置过期日期</string>
@@ -602,7 +602,7 @@
     <string name="desc_recipe_thumbnail">食谱预览图</string>
     <string name="title_ai_recipe">AI 食谱助手</string>
     <string name="ai_config_header">AI 服务（OpenAI 兼容）</string>
-    <string name="ai_hint_base_url">接口地址（如 https://api.openai.com/v1）</string>
+    <string name="ai_hint_base_url">接口地址（如 https://api.deepseek.com/v1）</string>
     <string name="ai_hint_api_key">API 密钥</string>
     <string name="ai_hint_model">模型名称（如 gpt-4o-mini）</string>
     <string name="ai_hint_description">描述想要的食谱（食材、口味、份量等）</string>
@@ -619,24 +619,24 @@
     <string name="settings_ai_recipe_summary">根据描述生成食谱并按 App 格式导入</string>
     <string name="ai_privacy_note">描述会发送至所配置的 AI 服务；API 密钥仅保存在本机。</string>
 
-    <!-- 独立储藏室标签页 -->
-    <string name="nav_pantry">储藏室</string>
-    <string name="desc_pantry">储藏室</string>
+    <!-- 独立食材库标签页 -->
+    <string name="nav_pantry">食材库</string>
+    <string name="desc_pantry">食材库</string>
     <string name="desc_open_settings">打开设置</string>
     <string name="pantry_filter_all">全部</string>
     <string name="pantry_stat_in_stock">有库存</string>
     <string name="pantry_stat_expiring">即将过期</string>
     <string name="pantry_stat_expired">已过期</string>
     <string name="pantry_stat_out_of_stock">已用完</string>
-    <string name="pantry_search_hint">搜索储藏室食材</string>
-    <string name="pantry_add_title">添加储藏室食材</string>
-    <string name="pantry_edit_title">编辑储藏室食材</string>
+    <string name="pantry_search_hint">搜索食材库食材</string>
+    <string name="pantry_add_title">添加食材库食材</string>
+    <string name="pantry_edit_title">编辑食材库食材</string>
     <string name="hint_pantry_quantity">数量（如：2 千克、1 瓶）</string>
     <string name="pantry_more_actions">更多操作：%1$s</string>
     <string name="pantry_empty_filtered_title">没有符合条件的食材</string>
     <string name="pantry_empty_filtered_subtitle">试试更换筛选条件或搜索关键词。</string>
-    <string name="toast_pantry_item_saved">已保存储藏室食材</string>
-    <string name="toast_pantry_item_deleted">已移除储藏室食材</string>
+    <string name="toast_pantry_item_saved">已保存食材库食材</string>
+    <string name="toast_pantry_item_deleted">已移除食材库食材</string>
     <string name="toast_pantry_name_required">请输入食材名称。</string>
 
     <!-- 上下文 FAB 与购物清单新建窗口 -->
@@ -650,7 +650,7 @@
     <string name="grocery_create_manual_hint">按名称添加单个条目。</string>
     <string name="grocery_create_select_recipe">选择食谱</string>
     <string name="grocery_create_recipe_hint">选择食谱并勾选要添加的食材。</string>
-    <string name="grocery_create_pantry_hint">勾选储藏室中已有的常备食材。</string>
+    <string name="grocery_create_pantry_hint">勾选食材库中已有的常备食材。</string>
     <string name="source_pantry">储藏库</string>
     <string name="toast_grocery_name_required">请输入条目名称。</string>
     <string name="toast_grocery_select_items">请至少选择一项。</string>
@@ -674,7 +674,7 @@
     <string name="mimo_tts_error_not_configured">请先到设置中填写 MiMo API 密钥</string>
     <string name="mimo_tts_error_playback">MiMo TTS 播放失败</string>
 
-    <!-- 储藏室批量导入与食材图片 -->
+    <!-- 食材库批量导入与食材图片 -->
     <string name="pantry_import_button">批量导入</string>
     <string name="pantry_import_title">批量导入食材</string>
     <string name="pantry_import_desc">把 AI 整理好的食材数据粘贴到下面，可以一次导入多个食材。也可以先点「复制 AI 提示词」，发给常用的 AI，再把它返回的内容粘贴回来。</string>
@@ -690,4 +690,12 @@
     <string name="pantry_image_button">上传图片</string>
     <string name="pantry_image_remove">移除图片</string>
     <string name="pantry_image_pick_failed">图片保存失败</string>
+
+    <!-- AI 模型服务预设 -->
+    <string name="ai_preset_hint">点选常用模型服务，自动填好接口地址和模型，再填入你自己的 API Key 即可：</string>
+    <string name="ai_preset_deepseek">DeepSeek</string>
+    <string name="ai_preset_qwen">通义千问</string>
+    <string name="ai_preset_kimi">Kimi</string>
+    <string name="ai_preset_glm">智谱 GLM</string>
+    <string name="ai_preset_siliconflow">硅基流动</string>
 </resources>

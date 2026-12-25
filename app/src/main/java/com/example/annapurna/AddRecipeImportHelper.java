@@ -105,6 +105,18 @@ public final class AddRecipeImportHelper {
             String cleanUrl, String source, boolean translateEnabled,
             String originalHeaderTemplate, String targetLanguage)
             throws Exception {
+        return fetchAndParseRecipe(cleanUrl, source, translateEnabled,
+                originalHeaderTemplate, targetLanguage, null);
+    }
+
+    /**
+     * As above, but translates with the configured AI model when {@code aiConfig}
+     * is set (works without Google services); otherwise falls back to on-device ML Kit.
+     */
+    public static WebRecipeParserUtil.ParsedWebRecipe fetchAndParseRecipe(
+            String cleanUrl, String source, boolean translateEnabled,
+            String originalHeaderTemplate, String targetLanguage, AiAgentConfig aiConfig)
+            throws Exception {
         WebRecipeParserUtil.ParsedWebRecipe parsed = new WebRecipeParserUtil.ParsedWebRecipe();
         if (cleanUrl == null || cleanUrl.isEmpty()) {
             parsed.needsManualEntry = true;
@@ -224,11 +236,18 @@ public final class AddRecipeImportHelper {
             parsed.importBlocked = false;
         }
         if (translateEnabled) {
-            try (MlKitMetadataTranslator translator = new MlKitMetadataTranslator()) {
-                ImportTranslationUtil.translateIfNeeded(
-                        parsed, true, translator, originalHeaderTemplate, targetLanguage);
-            } catch (Exception ignored) {
-                // Keep the original metadata; translation must never block import.
+            boolean translatedByAi = false;
+            if (aiConfig != null && aiConfig.isConfigured()) {
+                translatedByAi = AiImportTranslationUtil.translateIfNeeded(
+                        aiConfig, parsed, targetLanguage, originalHeaderTemplate);
+            }
+            if (!translatedByAi) {
+                try (MlKitMetadataTranslator translator = new MlKitMetadataTranslator()) {
+                    ImportTranslationUtil.translateIfNeeded(
+                            parsed, true, translator, originalHeaderTemplate, targetLanguage);
+                } catch (Exception ignored) {
+                    // Keep the original metadata; translation must never block import.
+                }
             }
         }
         return parsed;

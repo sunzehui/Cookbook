@@ -142,6 +142,24 @@ public final class AiAgentClient {
         return new Result(finalText, importedCount, toolCallCount);
     }
 
+    /** Single-turn chat completion without tools, used for one-off translations. */
+    static String chatText(AiAgentConfig config, String system, String user) throws Exception {
+        List<JSONObject> messages = new ArrayList<>();
+        messages.add(new JSONObject().put("role", "system").put("content", system));
+        messages.add(new JSONObject().put("role", "user").put("content", user));
+        JSONObject response = postChatCompletions(config,
+                buildRequestPayload(config, messages, null));
+        JSONArray choices = response.optJSONArray("choices");
+        if (choices == null || choices.length() == 0) {
+            throw new IOException("Empty chat completion response");
+        }
+        JSONObject message = choices.getJSONObject(0).optJSONObject("message");
+        if (message == null) {
+            throw new IOException("Missing message in chat completion response");
+        }
+        return message.optString("content", "");
+    }
+
     /** Builds an OpenAI-compatible /chat/completions request payload. */
     static JSONObject buildRequestPayload(AiAgentConfig config, List<JSONObject> messages,
                                           JSONArray tools) throws JSONException {

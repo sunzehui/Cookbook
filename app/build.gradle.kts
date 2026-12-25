@@ -34,11 +34,11 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "io.github.shashanks1011.annapurna"
+        applicationId = "io.github.sunzehui.fanzongcai"
         minSdk = 24
         targetSdk = 37
-        versionCode = 31
-        versionName = "2.15.0"
+        versionCode = 32
+        versionName = "2.16.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

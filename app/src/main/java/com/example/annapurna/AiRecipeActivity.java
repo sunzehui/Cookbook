@@ -30,6 +30,26 @@ public class AiRecipeActivity extends BaseActivity {
 
         binding.btnAiBack.setOnClickListener(v -> finish());
         binding.btnAiGenerate.setOnClickListener(v -> generateRecipe());
+        binding.chipGroupAiPresets.setOnCheckedStateChangeListener((group, checkedIds) -> {
+            if (checkedIds.isEmpty()) return;
+            int checkedId = checkedIds.get(0);
+            if (checkedId == R.id.chipAiPresetDeepSeek) {
+                applyAiPreset("https://api.deepseek.com/v1", "deepseek-chat");
+            } else if (checkedId == R.id.chipAiPresetQwen) {
+                applyAiPreset("https://dashscope.aliyuncs.com/compatible-mode/v1", "qwen-plus");
+            } else if (checkedId == R.id.chipAiPresetKimi) {
+                applyAiPreset("https://api.moonshot.cn/v1", "moonshot-v1-8k");
+            } else if (checkedId == R.id.chipAiPresetGlm) {
+                applyAiPreset("https://open.bigmodel.cn/api/paas/v4", "glm-4-flash");
+            } else if (checkedId == R.id.chipAiPresetSiliconFlow) {
+                applyAiPreset("https://api.siliconflow.cn/v1", "deepseek-ai/DeepSeek-V3");
+            }
+        });
+    }
+
+    private void applyAiPreset(String baseUrl, String model) {
+        binding.etAiBaseUrl.setText(baseUrl);
+        binding.etAiModel.setText(model);
     }
 
     private void generateRecipe() {

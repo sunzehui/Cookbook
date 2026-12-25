@@ -10,7 +10,7 @@
     <string name="creator_credit">शशांक सिंह यांनी तयार केले · GitHub वर पहा</string>
     <string name="title_about">饭总裁 विषयी</string>
     <string name="about_developer_title">हे ॲप कोणी बनवले</string>
-    <string name="about_developer_name">शशांक सिंह</string>
+    <string name="about_developer_name">sunzehui</string>
     <string name="about_developer_bio">कुटुंबाच्या पाककृती जुन्या चॅट मेसेजेसमध्ये हरवून जाण्याऐवजी एका नीट जागी राहाव्यात म्हणून मी 饭总裁 बनवले. लहानपणी खाल्लेले पदार्थ, आठवड्याचे जेवणाचे नियोजन आणि आईच्या छोट्या स्वयंपाकाच्या टिप्स एकाच ठिकाणी हव्या होत्या.\n\nहे ॲप मुख्यतः चहा पित आणि रात्री जागून तयार झाले, सोबत डाळीला एक शिट्टी घ्यायची की तीन हे विचारण्यासाठी घरी केलेले काही फोनही आहेत.</string>
     <string name="about_mothers_tribute_title">ज्या आईने आपल्याला स्वयंपाक शिकवला तिच्यासाठी</string>
     <string name="about_mothers_tribute_body">दिवस कितीही थकवणारा असला तरी आई स्वयंपाकघरात जाऊन सर्वांसाठी छान जेवण बनवतेच.\n\nआपल्यापैकी बहुतेकांनी मोजमापाच्या चमच्यांनी स्वयंपाक शिकलेला नाही. आपण आईच्या शेजारी उभे राहून, चव बघत आणि &quot;अजून थोडं मीठ घाल&quot; असे ऐकत शिकलो आहोत.\n\nमी 饭总裁 माझ्या स्वतःच्या आईला डोळ्यांसमोर ठेवून बनवले आहे, जेणेकरून घरापासून दूर असतानाही तिच्या पाककृती, तिच्या छोट्या सवयी आणि तिची काळजी आपल्याजवळ राहावी.</string>
@@ -615,7 +615,7 @@
     <string name="desc_recipe_thumbnail">पाककृती पूर्वावलोकन प्रतिमा</string>
     <string name="title_ai_recipe">AI Recipe Assistant</string>
     <string name="ai_config_header">AI Service (OpenAI-compatible)</string>
-    <string name="ai_hint_base_url">Base URL (e.g. https://api.openai.com/v1)</string>
+    <string name="ai_hint_base_url">Base URL (e.g. https://api.deepseek.com/v1)</string>
     <string name="ai_hint_api_key">API Key</string>
     <string name="ai_hint_model">Model (e.g. gpt-4o-mini)</string>
     <string name="ai_hint_description">Describe the recipe you want (ingredients, style, servings...)</string>

@@ -78,6 +78,8 @@ public class RecipeScalerUtil {
         rules.put("qt", new MetricRule(946.0, "ml"));
         rules.put("quart", new MetricRule(946.0, "ml"));
         rules.put("quarts", new MetricRule(946.0, "ml"));
+        rules.put("斤", new MetricRule(500.0, "g"));
+        rules.put("两", new MetricRule(50.0, "g"));
         METRIC_RULES = Collections.unmodifiableMap(rules);
     }
 

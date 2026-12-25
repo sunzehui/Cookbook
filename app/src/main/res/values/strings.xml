@@ -10,10 +10,10 @@
     <string name="creator_credit">Made by Shashank Singh · View on GitHub</string>
     <string name="title_about">About 饭总裁</string>
     <string name="about_developer_title">Behind the app</string>
-    <string name="about_developer_name">Shashank Singh</string>
-    <string name="about_developer_bio">I built 饭总裁 because family recipes deserve better than getting lost in old chat threads. I wanted one place for the dishes I grew up eating, weekly meal plans, and Mom\'s small cooking tips.\n\nMost of the app came together over chai and late nights, along with a few phone calls home to check whether the dal needs one whistle or three.</string>
-    <string name="about_mothers_tribute_title">For the mothers who taught us to cook</string>
-    <string name="about_mothers_tribute_body">No matter how tired or busy she is, Mom still walks into the kitchen and makes sure everyone eats well.\n\nMost of us never learned to cook from measuring spoons. We learned by standing beside our mothers, tasting as we went, and hearing &quot;just add a little more salt.&quot;\n\nI made 饭总裁 with my own mother in mind, so her recipes, little habits, and care stay close even when we are away from home.</string>
+    <string name="about_developer_name">sunzehui</string>
+    <string name="about_developer_bio">饭总裁 is an offline-first private cookbook: one quiet place for the dishes your family cooks, your weekly meal plan and what is in the kitchen.\n\nThis edition is based on the open-source Annapurna project, with a Simplified Chinese interface, an AI recipe assistant, a pantry with photos and AI bulk import, and details tuned for Chinese kitchens. Updates are published on GitHub.</string>
+    <string name="about_mothers_tribute_title">For the people who taught us to cook</string>
+    <string name="about_mothers_tribute_body">No matter how tired or busy, someone still walks into the kitchen and makes sure everyone eats well.\n\nMost of us never learned to cook from measuring spoons. We learned by standing beside the stove, tasting as we went, and hearing &quot;just add a little more salt.&quot;\n\nMay these recipes, little habits and care stay close even when we are away from home.</string>
     <string name="about_license_title">Open Source &amp; License</string>
     <string name="about_license_summary">饭总裁 is based on Annapurna, open-source software released under the MIT License.\nCopyright © 2026 Shashank Singh</string>
     <string name="about_action_view_license">MIT License</string>
@@ -615,7 +615,7 @@
     <string name="desc_recipe_thumbnail">Recipe preview image</string>
     <string name="title_ai_recipe">AI Recipe Assistant</string>
     <string name="ai_config_header">AI Service (OpenAI-compatible)</string>
-    <string name="ai_hint_base_url">Base URL (e.g. https://api.openai.com/v1)</string>
+    <string name="ai_hint_base_url">Base URL (e.g. https://api.deepseek.com/v1)</string>
     <string name="ai_hint_api_key">API Key</string>
     <string name="ai_hint_model">Model (e.g. gpt-4o-mini)</string>
     <string name="ai_hint_description">Describe the recipe you want (ingredients, style, servings...)</string>
@@ -703,4 +703,12 @@
     <string name="pantry_image_button">Upload image</string>
     <string name="pantry_image_remove">Remove image</string>
     <string name="pantry_image_pick_failed">Could not save the image</string>
+
+    <!-- AI model provider presets -->
+    <string name="ai_preset_hint">Quick-pick a model provider, then fill in your own API key:</string>
+    <string name="ai_preset_deepseek">DeepSeek</string>
+    <string name="ai_preset_qwen">Qwen (Tongyi)</string>
+    <string name="ai_preset_kimi">Kimi</string>
+    <string name="ai_preset_glm">Zhipu GLM</string>
+    <string name="ai_preset_siliconflow">SiliconFlow</string>
 </resources>

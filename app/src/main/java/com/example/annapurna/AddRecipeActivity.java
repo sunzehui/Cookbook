@@ -789,7 +789,8 @@ public class AddRecipeActivity extends BaseActivity {
                                 source,
                                 ThemeHelper.isTranslateImportsEnabled(this),
                                 getString(R.string.import_original_text_header),
-                                LanguageHelper.effectiveAppLanguageCode(this));
+                                LanguageHelper.effectiveAppLanguageCode(this),
+                                AiAgentConfig.load(this));
                 runOnUiThread(() -> {
                     if (isFinishing() || isDestroyed()) return;
                     setImportingUi(false);

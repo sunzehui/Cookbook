@@ -19,8 +19,8 @@ public final class AiAgentConfig {
     private static final String KEY_API_KEY = "api_key";
     private static final String KEY_MODEL = "model";
 
-    public static final String DEFAULT_BASE_URL = "https://api.openai.com/v1";
-    public static final String DEFAULT_MODEL = "gpt-4o-mini";
+    public static final String DEFAULT_BASE_URL = "https://api.deepseek.com/v1";
+    public static final String DEFAULT_MODEL = "deepseek-chat";
     private static final int MAX_URL_LENGTH = 512;
     private static final int MAX_KEY_LENGTH = 512;
     private static final int MAX_MODEL_LENGTH = 128;

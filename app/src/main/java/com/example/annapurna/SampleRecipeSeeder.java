@@ -184,8 +184,117 @@ public final class SampleRecipeSeeder {
             applyHindi(starters);
         } else if (LanguageHelper.LANGUAGE_MARATHI.equals(languageCode)) {
             applyMarathi(starters);
+        } else if (LanguageHelper.LANGUAGE_CHINESE.equals(languageCode)) {
+            applyChinese(starters);
         }
         return starters;
+    }
+
+    /** Starter recipes rewritten for Simplified Chinese users (classic home dishes). */
+    private static void applyChinese(List<RecipeEntity> starters) {
+        RecipeEntity tomatoEgg = starters.get(0);
+        tomatoEgg.setName("番茄炒蛋");
+        tomatoEgg.setChef("妈妈");
+        tomatoEgg.setOccasion("家常下饭菜");
+        tomatoEgg.setIngredients(
+                "2 个 西红柿（约 400 克）\n"
+                        + "3 个 鸡蛋\n"
+                        + "2 克 盐\n"
+                        + "5 克 白砂糖\n"
+                        + "15 毫升 食用油\n"
+                        + "1 根 小葱（切葱花，可选）"
+        );
+        tomatoEgg.setInstructions(
+                "1. 西红柿划十字，用开水烫 1 分钟后去皮切块；鸡蛋加一小撮盐打散。\n"
+                        + "2. 锅烧热倒油，油温稍高时倒入蛋液，凝固后用铲子大块划散，八成熟立刻盛出。\n"
+                        + "3. 锅里留底油，下西红柿中火翻炒至出汁变软。\n"
+                        + "4. 加盐和白砂糖调味，糖能中和酸味。\n"
+                        + "5. 倒回炒蛋，大火快速翻炒 20-30 秒让蛋吸饱汤汁，撒葱花出锅。"
+        );
+        tomatoEgg.setSecretTip("炒蛋时油温要热、蛋液凝固就盛出，最后合炒不超过 30 秒，口感最嫩。");
+        tomatoEgg.setCookingNotes("西红柿去皮口感更顺滑，切块不要太小以免出太多汤。");
+        tomatoEgg.setCalories("220");
+        tomatoEgg.setProtein("13");
+        tomatoEgg.setCarbs("15");
+        tomatoEgg.setFats("13");
+
+        RecipeEntity tremella = starters.get(1);
+        tremella.setName("银耳莲子羹");
+        tremella.setChef("奶奶");
+        tremella.setOccasion("秋日润燥 · 下午茶");
+        tremella.setIngredients(
+                "半朵 干银耳（约 20 克）\n"
+                        + "30 克 莲子\n"
+                        + "6 颗 红枣\n"
+                        + "20 克 冰糖\n"
+                        + "1.5 升 清水\n"
+                        + "10 粒 枸杞（可选）"
+        );
+        tremella.setInstructions(
+                "1. 银耳用冷水泡发 2 小时，剪去黄色根部，撕成小朵。\n"
+                        + "2. 莲子去芯，红枣洗净去核。\n"
+                        + "3. 银耳加清水大火煮开，转小火慢炖 40 分钟至黏稠出胶。\n"
+                        + "4. 加入莲子和红枣再炖 15 分钟。\n"
+                        + "5. 放冰糖煮化，最后撒枸杞关火，温热或放凉喝都可以。"
+        );
+        tremella.setSecretTip("银耳要冷水泡发、撕得越碎越容易出胶，全程小火慢炖不要大滚。");
+        tremella.setCookingNotes("冰糖按口味增减；用高压锅压 15 分钟可省时。");
+        tremella.setCalories("120");
+        tremella.setProtein("2");
+        tremella.setCarbs("27");
+        tremella.setFats("0");
+
+        RecipeEntity scallionNoodles = starters.get(2);
+        scallionNoodles.setName("葱油拌面");
+        scallionNoodles.setChef("妈妈");
+        scallionNoodles.setOccasion("10 分钟快手早餐");
+        scallionNoodles.setIngredients(
+                "150 克 细面条\n"
+                        + "4 根 小葱\n"
+                        + "3 汤匙 生抽\n"
+                        + "1 汤匙 老抽\n"
+                        + "1 茶匙 白砂糖\n"
+                        + "30 毫升 食用油\n"
+                        + "1 瓣 蒜（切片，可选）"
+        );
+        scallionNoodles.setInstructions(
+                "1. 小葱洗净沥干，切成长段，葱白和葱绿分开。\n"
+                        + "2. 冷锅倒油，先下葱白小火慢炸，再下葱绿，炸到微微焦黄酥脆后捞出葱段。\n"
+                        + "3. 关火，趁热倒入生抽、老抽和白糖，用余温搅匀成葱油酱。\n"
+                        + "4. 面条煮熟捞出，过一遍凉开水沥干。\n"
+                        + "5. 淋上葱油酱拌匀，放上焦葱段即可。"
+        );
+        scallionNoodles.setSecretTip("葱段一定要小火慢炸到微焦再离火，葱油才香而不苦；葱要沥干水，免得炸锅。");
+        scallionNoodles.setCookingNotes("葱油酱一次可多做一些，密封冷藏能放一周。");
+        scallionNoodles.setCalories("420");
+        scallionNoodles.setProtein("11");
+        scallionNoodles.setCarbs("62");
+        scallionNoodles.setFats("15");
+
+        RecipeEntity fermentedRiceBalls = starters.get(3);
+        fermentedRiceBalls.setName("桂花酒酿圆子");
+        fermentedRiceBalls.setChef("外婆");
+        fermentedRiceBalls.setOccasion("冬至 · 元宵节");
+        fermentedRiceBalls.setIngredients(
+                "150 克 糯米小圆子\n"
+                        + "200 克 酒酿（醪糟）\n"
+                        + "500 毫升 清水\n"
+                        + "20 克 冰糖\n"
+                        + "1 茶匙 干桂花\n"
+                        + "1 汤匙 枸杞（可选）"
+        );
+        fermentedRiceBalls.setInstructions(
+                "1. 清水烧开，下入小圆子轻轻推动，煮到全部浮起。\n"
+                        + "2. 加入冰糖搅至融化。\n"
+                        + "3. 倒入酒酿，保持小火微微加热 1-2 分钟，不要大滚以免酒香散掉。\n"
+                        + "4. 撒入干桂花和枸杞，关火焖 1 分钟即可。"
+        );
+        fermentedRiceBalls.setSecretTip("酒酿最后放、只加热不煮沸，米酒香才留得住。");
+        fermentedRiceBalls.setCookingNotes("酒酿本身带甜，冰糖可以先少放，尝过再添。");
+        fermentedRiceBalls.setCalories("240");
+        fermentedRiceBalls.setProtein("3");
+        fermentedRiceBalls.setCarbs("52");
+        fermentedRiceBalls.setFats("1");
     }
 
     private static void applyHindi(List<RecipeEntity> starters) {

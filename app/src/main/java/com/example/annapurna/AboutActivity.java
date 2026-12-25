@@ -17,7 +17,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
  */
 public class AboutActivity extends BaseActivity {
 
-    private static final String GITHUB_PROFILE = "https://github.com/ShashankS1011";
+    private static final String GITHUB_PROFILE = "https://github.com/sunzehui";
     static final String GITHUB_REPO = "https://github.com/sunzehui/Cookbook";
     private ActivityAboutBinding binding;
 
