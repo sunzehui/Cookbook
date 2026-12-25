@@ -63,12 +63,24 @@
             android:id="@+id/btnThemeToggle"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
+            android:layout_toStartOf="@+id/btnOpenSettings"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/desc_toggle_theme"
             android:padding="12dp"
             android:src="@drawable/ic_theme_mode"
+            app:tint="?attr/kitchenTextMain" />
+
+        <ImageButton
+            android:id="@+id/btnOpenSettings"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/desc_open_settings"
+            android:padding="12dp"
+            android:src="@drawable/ic_settings"
             app:tint="?attr/kitchenTextMain" />
     </RelativeLayout>
 
@@ -679,13 +691,13 @@
         </LinearLayout>
 
         <LinearLayout
-            android:id="@+id/btnSettings"
+            android:id="@+id/btnPantry"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:clickable="true"
-            android:contentDescription="@string/title_settings"
+            android:contentDescription="@string/desc_pantry"
             android:focusable="true"
             android:gravity="center"
             android:minHeight="52dp"
@@ -693,7 +705,7 @@
             android:paddingVertical="4dp">
 
             <FrameLayout
-                android:id="@+id/navIconSettings"
+                android:id="@+id/navIconPantry"
                 android:layout_width="56dp"
                 android:layout_height="30dp">
 
@@ -703,19 +715,19 @@
                     android:layout_gravity="center"
                     android:contentDescription="@null"
                     android:importantForAccessibility="no"
-                    android:src="@drawable/ic_settings"
+                    android:src="@drawable/ic_pantry"
                     app:tint="?attr/kitchenTextSecondary" />
             </FrameLayout>
 
             <TextView
-                android:id="@+id/navLabelSettings"
+                android:id="@+id/navLabelPantry"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
                 android:ellipsize="end"
                 android:fontFamily="sans-serif-medium"
                 android:maxLines="1"
-                android:text="@string/title_settings"
+                android:text="@string/nav_pantry"
                 android:textColor="?attr/kitchenTextSecondary"
                 android:textSize="11sp" />
         </LinearLayout>

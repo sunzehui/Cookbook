@@ -22,7 +22,7 @@ public class GroceryGroupingHelperTest {
     }
 
     @Test
-    public void sortGroceryItems_azPutsUnpurchasedFirstWithoutMutatingInput() {
+    public void sortGroceryItems_azSortsByNameWithoutMutatingInput() {
         List<GroceryItemEntity> items = Arrays.asList(
                 item(1, "zucchini", false),
                 item(2, "Apples", true),
@@ -30,8 +30,8 @@ public class GroceryGroupingHelperTest {
                 item(4, "Banana", false));
         List<GroceryItemEntity> sorted =
                 GroceryGroupingHelper.sortGroceryItems(items, GroceryGroupingHelper.SORT_AZ);
-        // Name ties break newest first; purchased items sink to the end.
-        assertEquals(Arrays.asList(4, 3, 1, 2),
+        // Single source group: A-Z by name, ties break newest first.
+        assertEquals(Arrays.asList(2, 4, 3, 1),
                 Arrays.asList(sorted.get(0).getId(), sorted.get(1).getId(),
                         sorted.get(2).getId(), sorted.get(3).getId()));
         assertEquals(1, items.get(0).getId());

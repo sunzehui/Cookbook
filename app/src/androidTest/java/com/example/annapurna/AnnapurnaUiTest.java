@@ -40,7 +40,8 @@ public class AnnapurnaUiTest {
             onView(withId(R.id.fabAddRecipe)).check(matches(isDisplayed()));
             onView(withId(R.id.btnGrocery)).check(matches(isDisplayed()));
             onView(withId(R.id.btnMealPlanner)).check(matches(isDisplayed()));
-            onView(withId(R.id.btnSettings)).check(matches(isDisplayed()));
+            onView(withId(R.id.btnPantry)).check(matches(isDisplayed()));
+            onView(withId(R.id.btnOpenSettings)).check(matches(isDisplayed()));
 
             onView(withId(R.id.etSearch)).perform(replaceText("Dal"), closeSoftKeyboard());
         }

@@ -65,6 +65,14 @@
             android:parentActivityName=".MainActivity"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- Pantry Activity -->
+        <activity
+            android:label="@string/nav_pantry"
+            android:name=".PantryActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity"
+            android:windowSoftInputMode="adjustResize" />
+
         <!-- Weekly Meal Planner Activity -->
         <activity
             android:label="@string/meal_planner_header"

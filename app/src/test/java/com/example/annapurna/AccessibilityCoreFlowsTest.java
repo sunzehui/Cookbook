@@ -120,7 +120,8 @@ public class AccessibilityCoreFlowsTest {
         assertTouchTarget(main, R.id.btnThemeToggle);
         assertTouchTarget(main, R.id.btnMealPlanner);
         assertTouchTarget(main, R.id.btnGrocery);
-        assertTouchTarget(main, R.id.btnSettings);
+        assertTouchTarget(main, R.id.btnPantry);
+        assertTouchTarget(main, R.id.btnOpenSettings);
         assertTouchTarget(main, R.id.etSearch);
 
         View detail = inflateAndMeasure(context, R.layout.activity_recipe_detail,

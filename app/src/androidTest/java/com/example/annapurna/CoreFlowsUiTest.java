@@ -132,8 +132,20 @@ public class CoreFlowsUiTest {
     @Test
     public void mainActivity_settingsButtonOpensSettingsScreen() {
         try (ActivityScenario<MainActivity> ignored = ActivityScenario.launch(MainActivity.class)) {
-            onView(withId(R.id.btnSettings)).perform(click());
+            onView(withId(R.id.btnOpenSettings)).perform(click());
             onView(withId(R.id.rgAppearance)).check(matches(isDisplayed()));
+
+            pressBack();
+            onView(withId(R.id.etSearch)).check(matches(isDisplayed()));
+        }
+    }
+
+    @Test
+    public void mainActivity_pantryButtonOpensPantryScreen() {
+        try (ActivityScenario<MainActivity> ignored = ActivityScenario.launch(MainActivity.class)) {
+            onView(withId(R.id.btnPantry)).perform(click());
+            onView(withId(R.id.tvPantryTitle)).check(matches(isDisplayed()));
+            onView(withId(R.id.btnPantryAdd)).check(matches(isDisplayed()));
 
             pressBack();
             onView(withId(R.id.etSearch)).check(matches(isDisplayed()));

@@ -189,7 +189,7 @@ public final class PantryExpiryNotifier {
                             dateFormat.format(new Date(item.getExpiryDateMillis()))));
         }
 
-        Intent openIntent = new Intent(appContext, GroceryListActivity.class);
+        Intent openIntent = new Intent(appContext, PantryActivity.class);
         openIntent.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent contentIntent = PendingIntent.getActivity(
                 appContext,

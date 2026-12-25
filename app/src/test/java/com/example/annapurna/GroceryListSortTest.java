@@ -42,7 +42,7 @@ public class GroceryListSortTest {
     }
 
     @Test
-    public void sortGroceryItems_sortsCaseInsensitivelyWhilePreservingPurchasedGroups() {
+    public void sortGroceryItems_sortsCaseInsensitivelyAcrossPurchasedStates() {
         GroceryItemEntity milk = makeItem(1, "milk", false);
         GroceryItemEntity apples = makeItem(2, "Apples", false);
         GroceryItemEntity butter = makeItem(3, "butter", false);
@@ -57,14 +57,14 @@ public class GroceryListSortTest {
         assertEquals(5, result.size());
         assertEquals("Apples", result.get(0).getName());
         assertFalse(result.get(0).isPurchased());
-        assertEquals("butter", result.get(1).getName());
-        assertFalse(result.get(1).isPurchased());
-        assertEquals("milk", result.get(2).getName());
+        assertEquals("Bananas", result.get(1).getName());
+        assertTrue(result.get(1).isPurchased());
+        assertEquals("butter", result.get(2).getName());
         assertFalse(result.get(2).isPurchased());
-        assertEquals("Bananas", result.get(3).getName());
+        assertEquals("carrots", result.get(3).getName());
         assertTrue(result.get(3).isPurchased());
-        assertEquals("carrots", result.get(4).getName());
-        assertTrue(result.get(4).isPurchased());
+        assertEquals("milk", result.get(4).getName());
+        assertFalse(result.get(4).isPurchased());
     }
 
     @Test

@@ -271,7 +271,7 @@
     <string name="dialog_clear_grocery_title">Clear Shopping List</string>
     <string name="dialog_clear_grocery_message">Are you sure you want to delete all items from your grocery list?</string>
     <string name="toast_shopping_list_cleared">Shopping list cleared</string>
-    <string name="toast_no_pantry_items">No items in pantry to match. Tap Manage Pantry to add staples.</string>
+    <string name="toast_no_pantry_items">No items in pantry yet. Tap + in the Pantry tab to add staples.</string>
     <plurals name="toast_matched_pantry_plurals">
         <item quantity="one">Matched %1$d item from Pantry!</item>
         <item quantity="other">Matched %1$d items from Pantry!</item>
@@ -546,7 +546,7 @@
     <!-- Pantry expiry notifications -->
     <string name="settings_pantry_expiry_header">Pantry Expiry</string>
     <string name="settings_pantry_expiry_label">Expiry notifications</string>
-    <string name="settings_pantry_expiry_summary">Get a daily reminder when pantry items expire within 3 days. Set an expiry date for each item under Manage Pantry.</string>
+    <string name="settings_pantry_expiry_summary">Get a daily reminder when pantry items expire within 3 days. Set an expiry date for each item in the Pantry tab.</string>
     <string name="notification_channel_pantry_expiry_name">Pantry Expiry</string>
     <string name="notification_channel_pantry_expiry_desc">Reminds you when pantry items are about to expire</string>
     <plurals name="pantry_expiry_notification_title_plurals">
@@ -631,4 +631,24 @@
     <string name="settings_ai_recipe_open">AI Recipe Assistant</string>
     <string name="settings_ai_recipe_summary">Generate a recipe from a description and import it in app format</string>
     <string name="ai_privacy_note">The description is sent to your configured AI service; the API key stays on this device.</string>
+
+    <!-- Dedicated Pantry tab -->
+    <string name="nav_pantry">Pantry</string>
+    <string name="desc_pantry">Pantry</string>
+    <string name="desc_open_settings">Open settings</string>
+    <string name="pantry_filter_all">All</string>
+    <string name="pantry_stat_in_stock">In stock</string>
+    <string name="pantry_stat_expiring">Expiring soon</string>
+    <string name="pantry_stat_expired">Expired</string>
+    <string name="pantry_stat_out_of_stock">Out of stock</string>
+    <string name="pantry_search_hint">Search pantry items</string>
+    <string name="pantry_add_title">Add Pantry Item</string>
+    <string name="pantry_edit_title">Edit Pantry Item</string>
+    <string name="hint_pantry_quantity">Quantity (e.g. 2 kg, 1 bottle)</string>
+    <string name="pantry_more_actions">More actions for %1$s</string>
+    <string name="pantry_empty_filtered_title">No matching pantry items</string>
+    <string name="pantry_empty_filtered_subtitle">Try a different filter or search term.</string>
+    <string name="toast_pantry_item_saved">Pantry item saved</string>
+    <string name="toast_pantry_item_deleted">Pantry item removed</string>
+    <string name="toast_pantry_name_required">Enter an item name.</string>
 </resources>

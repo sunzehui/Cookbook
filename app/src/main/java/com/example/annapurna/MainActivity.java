@@ -73,10 +73,10 @@ public class MainActivity extends BaseActivity {
     public static final int TAB_RECIPES = 0;
     public static final int TAB_PLANNER = 1;
     public static final int TAB_GROCERY = 2;
-    public static final int TAB_SETTINGS = 3;
+    public static final int TAB_PANTRY = 3;
     private static final String TAG_PLANNER = "tab_planner";
     private static final String TAG_GROCERY = "tab_grocery";
-    private static final String TAG_SETTINGS = "tab_settings";
+    private static final String TAG_PANTRY = "tab_pantry";
 
     private String selectedCategory = RecipeFilterHelper.CATEGORY_ALL;
     private int selectedLabelId = 0;
@@ -238,7 +238,9 @@ public class MainActivity extends BaseActivity {
             ShortcutManagerCompat.reportShortcutUsed(this, SHORTCUT_GROCERY_LIST);
             selectTab(TAB_GROCERY);
         });
-        binding.btnSettings.setOnClickListener(v -> selectTab(TAB_SETTINGS));
+        binding.btnPantry.setOnClickListener(v -> selectTab(TAB_PANTRY));
+        binding.btnOpenSettings.setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, SettingsActivity.class)));
 
         backToRecipesCallback = new OnBackPressedCallback(false) {
             @Override
@@ -353,7 +355,7 @@ public class MainActivity extends BaseActivity {
 
     /** Switches the bottom tab in place, keeping each tab's fragment state alive. */
     public void selectTab(int tab) {
-        if (tab < TAB_RECIPES || tab > TAB_SETTINGS) return;
+        if (tab < TAB_RECIPES || tab > TAB_PANTRY) return;
         boolean changed = activeTab != tab;
         activeTab = tab;
         binding.tabContentContainer.setVisibility(tab == TAB_RECIPES ? View.GONE : View.VISIBLE);
@@ -361,7 +363,7 @@ public class MainActivity extends BaseActivity {
         FragmentTransaction tx = getSupportFragmentManager().beginTransaction();
         if (tab != TAB_RECIPES) {
             getOrCreateTabFragment(tx, tab);
-            for (int i = TAB_PLANNER; i <= TAB_SETTINGS; i++) {
+            for (int i = TAB_PLANNER; i <= TAB_PANTRY; i++) {
                 Fragment f = getTabFragment(i);
                 if (f == null) continue;
                 if (i == tab) tx.show(f);
@@ -382,7 +384,7 @@ public class MainActivity extends BaseActivity {
     private String tabTag(int tab) {
         if (tab == TAB_PLANNER) return TAG_PLANNER;
         if (tab == TAB_GROCERY) return TAG_GROCERY;
-        return TAG_SETTINGS;
+        return TAG_PANTRY;
     }
 
     private Fragment getTabFragment(int tab) {
@@ -394,14 +396,14 @@ public class MainActivity extends BaseActivity {
         Fragment fragment;
         if (tab == TAB_PLANNER) fragment = MealPlannerFragment.newInstance(true);
         else if (tab == TAB_GROCERY) fragment = GroceryListFragment.newInstance(true);
-        else fragment = SettingsFragment.newInstance(true);
+        else fragment = PantryFragment.newInstance(true);
         tx.add(R.id.tabContentContainer, fragment, tabTag(tab));
     }
 
     private int tabLabelRes(int tab) {
         if (tab == TAB_PLANNER) return R.string.nav_planner;
         if (tab == TAB_GROCERY) return R.string.action_grocery;
-        if (tab == TAB_SETTINGS) return R.string.title_settings;
+        if (tab == TAB_PANTRY) return R.string.nav_pantry;
         return R.string.nav_recipes;
     }
 
@@ -413,7 +415,7 @@ public class MainActivity extends BaseActivity {
                 {R.id.navRecipes, R.id.navIconRecipes, R.id.navLabelRecipes},
                 {R.id.btnMealPlanner, R.id.navIconPlanner, R.id.navLabelPlanner},
                 {R.id.btnGrocery, R.id.navIconGrocery, R.id.navLabelGrocery},
-                {R.id.btnSettings, R.id.navIconSettings, R.id.navLabelSettings}
+                {R.id.btnPantry, R.id.navIconPantry, R.id.navLabelPantry}
         };
         for (int i = 0; i < tabs.length; i++) {
             boolean selected = i == activeTab;
@@ -843,7 +845,7 @@ public class MainActivity extends BaseActivity {
                     .setTitle(R.string.dialog_backup_reminder_title)
                     .setMessage(R.string.dialog_backup_reminder_message)
                     .setPositiveButton(R.string.action_backup_now, (dialog, which) ->
-                            selectTab(TAB_SETTINGS))
+                            startActivity(new Intent(MainActivity.this, SettingsActivity.class)))
                     .setNegativeButton(R.string.action_backup_reminder_later, null)
                     .show();
         } else {
